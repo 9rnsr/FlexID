@@ -196,9 +196,9 @@ public class SAFDataReader
         return files.Length == 1 ? files[0] : null;
     }
 
-    public static SourceRegionData[] ReadSourceRegions()
+    public static SourceRegionData[] ReadSourceRegions(string libDir = null)
     {
-        var libDir = Path.Combine(AppResource.BaseDir, "lib");
+        libDir ??= Path.Combine(AppResource.BaseDir, "lib");
         var sregionsFilePath = GetSingleFile(libDir, $"sregions_????-??-??.NDX");
 
         using var reader = new StreamReader(sregionsFilePath);
@@ -229,9 +229,9 @@ public class SAFDataReader
         return results;
     }
 
-    public static TargetRegionData[] ReadTargetRegions()
+    public static TargetRegionData[] ReadTargetRegions(string libDir = null)
     {
-        var libDir = Path.Combine(AppResource.BaseDir, "lib");
+        libDir ??= Path.Combine(AppResource.BaseDir, "lib");
         var torgansFilePath = GetSingleFile(libDir, $"torgans_????-??-??.NDX");
 
         using var reader = new StreamReader(torgansFilePath);
@@ -263,14 +263,19 @@ public class SAFDataReader
     /// SAFデータ取得
     /// </summary>
     /// <param name="sex">取得対象のデータの性別</param>
+    /// <param name="sourceRegions">線源領域の情報</param>
+    /// <param name="targetRegions">標的領域の情報</param>
+    /// <param name="libDir">SAFデータファイルのディレクトリ、省略時は既定のlibディレクトリ</param>
     /// <returns>取得したSAFデータ</returns>
-    public static SAFData ReadSAF(Sex sex)
+    public static SAFData ReadSAF(
+        Sex sex,
+        SourceRegionData[] sourceRegions,
+        TargetRegionData[] targetRegions,
+        string libDir = null)
     {
-        var sourceRegions = ReadSourceRegions();
-        var targetRegions = ReadTargetRegions();
+        libDir ??= Path.Combine(AppResource.BaseDir, "lib");
 
         var amaf = sex == Sex.Male ? "am" : "af";
-        var libDir = Path.Combine(AppResource.BaseDir, "lib");
         var alphaFilePath    /**/= GetSingleFile(libDir, $"rcp-{amaf}_alpha_????-??-??.SAF");
         var photonFilePath   /**/= GetSingleFile(libDir, $"rcp-{amaf}_photon_????-??-??.SAF");
         var electronFilePath /**/= GetSingleFile(libDir, $"rcp-{amaf}_electron_????-??-??.SAF");

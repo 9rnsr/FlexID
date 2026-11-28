@@ -121,14 +121,18 @@ public class SAFReadTests
     [TestMethod]
     public void TestReadSAF_AdultMale()
     {
-        var safdata = SAFDataReader.ReadSAF(Sex.Male);
+        var sourceRegions = SAFDataReader.ReadSourceRegions();
+        var targetRegions = SAFDataReader.ReadTargetRegions();
+        var safdata = SAFDataReader.ReadSAF(Sex.Male, sourceRegions, targetRegions);
         safdata.ShouldNotBeNull();
     }
 
     [TestMethod]
     public void TestReadSAF_AdultFemale()
     {
-        var safdata = SAFDataReader.ReadSAF(Sex.Female);
+        var sourceRegions = SAFDataReader.ReadSourceRegions();
+        var targetRegions = SAFDataReader.ReadTargetRegions();
+        var safdata = SAFDataReader.ReadSAF(Sex.Female, sourceRegions, targetRegions);
         safdata.ShouldNotBeNull();
     }
 }

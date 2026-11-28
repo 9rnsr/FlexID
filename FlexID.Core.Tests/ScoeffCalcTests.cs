@@ -8,8 +8,10 @@ public class ScoeffCalcTests
 
     static ScoeffCalcTests()
     {
-        safdataAM = SAFDataReader.ReadSAF(Sex.Male);
-        safdataAF = SAFDataReader.ReadSAF(Sex.Female);
+        var sourceRegions = SAFDataReader.ReadSourceRegions();
+        var targetRegions = SAFDataReader.ReadTargetRegions();
+        safdataAM = SAFDataReader.ReadSAF(Sex.Male, sourceRegions, targetRegions);
+        safdataAF = SAFDataReader.ReadSAF(Sex.Female, sourceRegions, targetRegions);
     }
 
     [TestMethod]
