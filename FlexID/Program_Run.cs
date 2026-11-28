@@ -66,6 +66,11 @@ internal class Program_Run
         Description = "The additional parameter for the calculation",
     };
 
+    static readonly Option<bool?> DryRunOption = new("--dry-run")
+    {
+        Description = "Perform a dry run without actually executing the calculation",
+    };
+
     static Program_Run()
     {
         OutputDirectoryOption.AcceptLegalFilePathsOnly();
@@ -83,6 +88,7 @@ internal class Program_Run
             OutputTimieMeshFileOption,
             CommitmentPeriodOption,
             ParameterOption,
+            DryRunOption,
         };
 
         Command.Validators.Add(Validate);
@@ -130,6 +136,8 @@ internal class Program_Run
         var outputTimeMeshPath = parseResult.GetValue(OutputTimieMeshFileOption) ??
                 new FileInfo(Path.Combine(AppResource.BaseDir, @"lib\TimeMesh\out-time-OIR.dat"));
         var commitmentPeriod = parseResult.GetValue(CommitmentPeriodOption) ?? "50years";
+
+        bool dryRun = parseResult.GetValue(DryRunOption) ?? false;
 
         bool? outputDose = null;
         bool? outputDoseRate = null;
@@ -256,6 +264,7 @@ internal class Program_Run
                 ComputeTimeMesh  /**/= new TimeMesh(computeTimeMeshPath.FullName),
                 OutputTimeMesh   /**/= new TimeMesh(outputTimeMeshPath.FullName),
                 CommitmentPeriod /**/= TimeMesh.CommitmentPeriodToSeconds(commitmentPeriod),
+                DryRun           /**/= dryRun,
             };
 
             main.Start(cancellationToken);

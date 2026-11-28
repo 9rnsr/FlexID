@@ -39,6 +39,11 @@ public class MainRoutine_OIR
     public required long CommitmentPeriod { get; init; }
 
     /// <summary>
+    /// 計算処理を行わず、インプット読み込み結果のログ出力までを実施する。
+    /// </summary>
+    public bool DryRun { get; init; }
+
+    /// <summary>
     /// 計算処理の進捗率を0～100で報告する。
     /// </summary>
     public IProgress<double>? ProgressIndicator { get; init; }
@@ -66,6 +71,9 @@ public class MainRoutine_OIR
             InputDataReader_OIR.SetSCoefficients(data);
             logOut.WriteOutScoefficients();
         }
+
+        if (DryRun)
+            return;
 
         using (var calcOut = new CalcOut(data, OutputDirectory, OutputFileName))
         {
