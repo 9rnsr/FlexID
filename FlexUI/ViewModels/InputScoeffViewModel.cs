@@ -143,7 +143,9 @@ public partial class InputScoeffViewModel : ViewModelBase
 
     private static Task Run(Sex sex, InterpolationMethod interpolationMethod, string[] nuclides, string outputDir, bool isIdacDoseCompatible)
     {
-        var safdata = SAFDataReader.ReadSAF(sex);
+        var sourceRegions = SAFDataReader.ReadSourceRegions();
+        var targetRegions = SAFDataReader.ReadTargetRegions();
+        var safdata = SAFDataReader.ReadSAF(sex, sourceRegions, targetRegions);
         if (safdata is null)
             throw new Exception("There are multiple files of the same type.");
 

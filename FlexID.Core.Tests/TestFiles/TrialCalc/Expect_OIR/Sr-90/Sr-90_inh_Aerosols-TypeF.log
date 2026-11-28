@@ -27,12 +27,23 @@ Compartments:
   acc Z Sr-90/ALV-S                    ALV
   acc Z Sr-90/INT-S                    ALV
   acc Z Sr-90/LNTH-S                   LN-Th
+  acc Z Sr-90/ET2-B                    ET2-bnd
+  acc Z Sr-90/ETseq-B                  ET2-seq
+  acc Z Sr-90/LNET-B                   LN-ET
+  acc Z Sr-90/BB-B                     Bronchi
+  acc Z Sr-90/BBseq-B                  Bronchi-b
+  acc Z Sr-90/bb-B                     Brchiole
+  acc Z Sr-90/bbseq-B                  Brchiole-b
+  acc Z Sr-90/ALV-B                    ALV
+  acc Z Sr-90/INT-B                    ALV
+  acc Z Sr-90/LNTH-B                   LN-Th
   exc   Sr-90/Environment
   acc Z Sr-90/Oralcavity               O-cavity
   acc Z Sr-90/Oesophagus-f             Oesophag-f
   acc   Sr-90/Oesophagus-s             Oesophag-s
   acc   Sr-90/St-con                   St-cont
   acc   Sr-90/SI-con                   SI-cont
+  acc Z Sr-90/SI-conRe                 SI-cont
   acc   Sr-90/RC-con                   RC-cont
   acc   Sr-90/LC-con                   LC-cont
   acc   Sr-90/RS-con                   RS-cont
@@ -40,15 +51,15 @@ Compartments:
   acc   Sr-90/UB-con                   UB-cont
   exc   Sr-90/Urine
   acc   Sr-90/Blood                    Blood
+  acc   Sr-90/C-bone-S                 C-bone-S
+  acc   Sr-90/T-bone-S                 T-bone-S
+  acc   Sr-90/Exch-C-bone-V            C-bone-V
+  acc   Sr-90/Exch-T-bone-V            T-bone-V
+  acc   Sr-90/Noch-C-bone-V            C-bone-V
+  acc   Sr-90/Noch-T-bone-V            T-bone-V
   acc   Sr-90/ST0                      Other
   acc   Sr-90/ST1                      Other
   acc   Sr-90/ST2                      Other
-  acc   Sr-90/C-bone-S                 C-bone-S
-  acc   Sr-90/Exch-C-bone-V            C-bone-V
-  acc   Sr-90/Noch-C-bone-V            C-bone-V
-  acc   Sr-90/T-bone-S                 T-bone-S
-  acc   Sr-90/Exch-T-bone-V            T-bone-V
-  acc   Sr-90/Noch-T-bone-V            T-bone-V
 
   acc   Y-90 /ET1-F                    ET1-sur
   acc   Y-90 /ET2-F                    ET2-sur
@@ -72,6 +83,16 @@ Compartments:
   acc Z Y-90 /ALV-S                    ALV
   acc Z Y-90 /INT-S                    ALV
   acc Z Y-90 /LNTH-S                   LN-Th
+  acc Z Y-90 /ET2-B                    ET2-bnd
+  acc Z Y-90 /ETseq-B                  ET2-seq
+  acc Z Y-90 /LNET-B                   LN-ET
+  acc Z Y-90 /BB-B                     Bronchi
+  acc Z Y-90 /BBseq-B                  Bronchi-b
+  acc Z Y-90 /bb-B                     Brchiole
+  acc Z Y-90 /bbseq-B                  Brchiole-b
+  acc Z Y-90 /ALV-B                    ALV
+  acc Z Y-90 /INT-B                    ALV
+  acc Z Y-90 /LNTH-B                   LN-Th
   exc   Y-90 /Environment
   acc Z Y-90 /Oralcavity               O-cavity
   acc Z Y-90 /Oesophagus-f             Oesophag-f
@@ -87,15 +108,15 @@ Compartments:
   exc   Y-90 /Urine
   acc   Y-90 /Blood1                   Blood
   acc   Y-90 /Blood2                   Blood
-  acc   Y-90 /ST0                      Other
-  acc   Y-90 /ST1                      Other
+  acc   Y-90 /C-bone-S                 C-bone-S
+  acc   Y-90 /T-bone-S                 T-bone-S
+  acc   Y-90 /C-bone-V                 C-bone-V
+  acc   Y-90 /T-bone-V                 T-bone-V
   acc   Y-90 /Liver0                   Liver
   acc   Y-90 /Liver1                   Liver
   acc   Y-90 /Kidneys                  Kidneys
-  acc   Y-90 /C-bone-S                 C-bone-S
-  acc   Y-90 /C-bone-V                 C-bone-V
-  acc   Y-90 /T-bone-S                 T-bone-S
-  acc   Y-90 /T-bone-V                 T-bone-V
+  acc   Y-90 /ST0                      Other
+  acc   Y-90 /ST1                      Other
   acc   Y-90 /<decay_from_Sr-90/ST0>   Other
   acc   Y-90 /<decay_from_Sr-90/ST1>   Other
   acc   Y-90 /<decay_from_Sr-90/ST2>   Other
@@ -135,6 +156,26 @@ Transfers:
   Sr-90/INT-S                  -> Sr-90/LNTH-S         = 3E-05
   Sr-90/bbseq-S                -> Sr-90/LNTH-S         = 0.001
   Sr-90/BBseq-S                -> Sr-90/LNTH-S         = 0.001
+  Sr-90/ET2-F                  -> Sr-90/ET2-B          = 0
+  Sr-90/ET2-S                  -> Sr-90/ET2-B          = 0
+  Sr-90/ETseq-F                -> Sr-90/ETseq-B        = 0
+  Sr-90/ETseq-S                -> Sr-90/ETseq-B        = 0
+  Sr-90/LNET-F                 -> Sr-90/LNET-B         = 0
+  Sr-90/LNET-S                 -> Sr-90/LNET-B         = 0
+  Sr-90/BB-F                   -> Sr-90/BB-B           = 0
+  Sr-90/BB-S                   -> Sr-90/BB-B           = 0
+  Sr-90/BBseq-F                -> Sr-90/BBseq-B        = 0
+  Sr-90/BBseq-S                -> Sr-90/BBseq-B        = 0
+  Sr-90/bb-F                   -> Sr-90/bb-B           = 0
+  Sr-90/bb-S                   -> Sr-90/bb-B           = 0
+  Sr-90/bbseq-F                -> Sr-90/bbseq-B        = 0
+  Sr-90/bbseq-S                -> Sr-90/bbseq-B        = 0
+  Sr-90/ALV-F                  -> Sr-90/ALV-B          = 0
+  Sr-90/ALV-S                  -> Sr-90/ALV-B          = 0
+  Sr-90/INT-F                  -> Sr-90/INT-B          = 0
+  Sr-90/INT-S                  -> Sr-90/INT-B          = 0
+  Sr-90/LNTH-F                 -> Sr-90/LNTH-B         = 0
+  Sr-90/LNTH-S                 -> Sr-90/LNTH-B         = 0
   Sr-90/input                  -> Sr-90/Environment    = 18.04%
   Sr-90/ET1-F                  -> Sr-90/Environment    = 0.6
   Sr-90/ET1-S                  -> Sr-90/Environment    = 0.6
@@ -146,6 +187,7 @@ Transfers:
   Sr-90/Oesophagus-s           -> Sr-90/St-con         = 2160
   Sr-90/St-con                 -> Sr-90/SI-con         = 20.57
   Sr-90/SI-con                 -> Sr-90/RC-con         = 6
+  Sr-90/SI-conRe               -> Sr-90/RC-con         = 6
   Sr-90/Blood                  -> Sr-90/RC-con         = 0.525
   Sr-90/RC-con                 -> Sr-90/LC-con         = 2
   Sr-90/LC-con                 -> Sr-90/RS-con         = 2
@@ -172,7 +214,18 @@ Transfers:
   Sr-90/ETseq-S                -> Sr-90/Blood          = 0
   Sr-90/LNET-S                 -> Sr-90/Blood          = 0
   Sr-90/LNTH-S                 -> Sr-90/Blood          = 0
+  Sr-90/ALV-B                  -> Sr-90/Blood          = 0
+  Sr-90/INT-B                  -> Sr-90/Blood          = 0
+  Sr-90/bb-B                   -> Sr-90/Blood          = 0
+  Sr-90/bbseq-B                -> Sr-90/Blood          = 0
+  Sr-90/BB-B                   -> Sr-90/Blood          = 0
+  Sr-90/BBseq-B                -> Sr-90/Blood          = 0
+  Sr-90/ET2-B                  -> Sr-90/Blood          = 0
+  Sr-90/ETseq-B                -> Sr-90/Blood          = 0
+  Sr-90/LNET-B                 -> Sr-90/Blood          = 0
+  Sr-90/LNTH-B                 -> Sr-90/Blood          = 0
   Sr-90/SI-con                 -> Sr-90/Blood          = 2
+  Sr-90/SI-conRe               -> Sr-90/Blood          = 2
   Sr-90/T-bone-S               -> Sr-90/Blood          = 0.578
   Sr-90/C-bone-S               -> Sr-90/Blood          = 0.578
   Sr-90/ST0                    -> Sr-90/Blood          = 2.5
@@ -180,17 +233,17 @@ Transfers:
   Sr-90/ST2                    -> Sr-90/Blood          = 0.00038
   Sr-90/Noch-C-bone-V          -> Sr-90/Blood          = 8.21E-05
   Sr-90/Noch-T-bone-V          -> Sr-90/Blood          = 0.000493
+  Sr-90/Blood                  -> Sr-90/C-bone-S       = 1.67
+  Sr-90/Exch-C-bone-V          -> Sr-90/C-bone-S       = 0.0043
+  Sr-90/Blood                  -> Sr-90/T-bone-S       = 2.08
+  Sr-90/Exch-T-bone-V          -> Sr-90/T-bone-S       = 0.0043
+  Sr-90/C-bone-S               -> Sr-90/Exch-C-bone-V  = 0.116
+  Sr-90/T-bone-S               -> Sr-90/Exch-T-bone-V  = 0.116
+  Sr-90/Exch-C-bone-V          -> Sr-90/Noch-C-bone-V  = 0.0043
+  Sr-90/Exch-T-bone-V          -> Sr-90/Noch-T-bone-V  = 0.0043
   Sr-90/Blood                  -> Sr-90/ST0            = 7.5
   Sr-90/Blood                  -> Sr-90/ST1            = 1.5
   Sr-90/Blood                  -> Sr-90/ST2            = 0.003
-  Sr-90/Blood                  -> Sr-90/C-bone-S       = 1.67
-  Sr-90/Exch-C-bone-V          -> Sr-90/C-bone-S       = 0.0043
-  Sr-90/C-bone-S               -> Sr-90/Exch-C-bone-V  = 0.116
-  Sr-90/Exch-C-bone-V          -> Sr-90/Noch-C-bone-V  = 0.0043
-  Sr-90/Blood                  -> Sr-90/T-bone-S       = 2.08
-  Sr-90/Exch-T-bone-V          -> Sr-90/T-bone-S       = 0.0043
-  Sr-90/T-bone-S               -> Sr-90/Exch-T-bone-V  = 0.116
-  Sr-90/Exch-T-bone-V          -> Sr-90/Noch-T-bone-V  = 0.0043
 
   Sr-90/ET1-F                  -> Y-90/ET1-F                   ---
   Sr-90/ET2-F                  -> Y-90/ET2-F                   ---
@@ -214,12 +267,23 @@ Transfers:
   Sr-90/ALV-S                  -> Y-90/ALV-S                   ---
   Sr-90/INT-S                  -> Y-90/INT-S                   ---
   Sr-90/LNTH-S                 -> Y-90/LNTH-S                  ---
+  Sr-90/ET2-B                  -> Y-90/ET2-B                   ---
+  Sr-90/ETseq-B                -> Y-90/ETseq-B                 ---
+  Sr-90/LNET-B                 -> Y-90/LNET-B                  ---
+  Sr-90/BB-B                   -> Y-90/BB-B                    ---
+  Sr-90/BBseq-B                -> Y-90/BBseq-B                 ---
+  Sr-90/bb-B                   -> Y-90/bb-B                    ---
+  Sr-90/bbseq-B                -> Y-90/bbseq-B                 ---
+  Sr-90/ALV-B                  -> Y-90/ALV-B                   ---
+  Sr-90/INT-B                  -> Y-90/INT-B                   ---
+  Sr-90/LNTH-B                 -> Y-90/LNTH-B                  ---
   Sr-90/Environment            -> Y-90/Environment             ---
   Sr-90/Oralcavity             -> Y-90/Oralcavity              ---
   Sr-90/Oesophagus-f           -> Y-90/Oesophagus-f            ---
   Sr-90/Oesophagus-s           -> Y-90/Oesophagus-s            ---
   Sr-90/St-con                 -> Y-90/St-con                  ---
   Sr-90/SI-con                 -> Y-90/SI-con                  ---
+  Sr-90/SI-conRe               -> Y-90/SI-conRe                ---
   Sr-90/RC-con                 -> Y-90/RC-con                  ---
   Sr-90/LC-con                 -> Y-90/LC-con                  ---
   Sr-90/RS-con                 -> Y-90/RS-con                  ---
@@ -228,9 +292,9 @@ Transfers:
   Sr-90/Urine                  -> Y-90/Urine                   ---
   Sr-90/Blood                  -> Y-90/Blood1                  ---
   Sr-90/C-bone-S               -> Y-90/C-bone-S                ---
+  Sr-90/T-bone-S               -> Y-90/T-bone-S                ---
   Sr-90/Exch-C-bone-V          -> Y-90/C-bone-V                ---
   Sr-90/Noch-C-bone-V          -> Y-90/C-bone-V                ---
-  Sr-90/T-bone-S               -> Y-90/T-bone-S                ---
   Sr-90/Exch-T-bone-V          -> Y-90/T-bone-V                ---
   Sr-90/Noch-T-bone-V          -> Y-90/T-bone-V                ---
   Sr-90/ST0                    -> Y-90/<decay_from_Sr-90/ST0>  ---
@@ -254,6 +318,26 @@ Transfers:
   Y-90/INT-S                   -> Y-90/LNTH-S          = 3E-05
   Y-90/bbseq-S                 -> Y-90/LNTH-S          = 0.001
   Y-90/BBseq-S                 -> Y-90/LNTH-S          = 0.001
+  Y-90/ET2-F                   -> Y-90/ET2-B           = 0
+  Y-90/ET2-S                   -> Y-90/ET2-B           = 0
+  Y-90/ETseq-F                 -> Y-90/ETseq-B         = 0
+  Y-90/ETseq-S                 -> Y-90/ETseq-B         = 0
+  Y-90/LNET-F                  -> Y-90/LNET-B          = 0
+  Y-90/LNET-S                  -> Y-90/LNET-B          = 0
+  Y-90/BB-F                    -> Y-90/BB-B            = 0
+  Y-90/BB-S                    -> Y-90/BB-B            = 0
+  Y-90/BBseq-F                 -> Y-90/BBseq-B         = 0
+  Y-90/BBseq-S                 -> Y-90/BBseq-B         = 0
+  Y-90/bb-F                    -> Y-90/bb-B            = 0
+  Y-90/bb-S                    -> Y-90/bb-B            = 0
+  Y-90/bbseq-F                 -> Y-90/bbseq-B         = 0
+  Y-90/bbseq-S                 -> Y-90/bbseq-B         = 0
+  Y-90/ALV-F                   -> Y-90/ALV-B           = 0
+  Y-90/ALV-S                   -> Y-90/ALV-B           = 0
+  Y-90/INT-F                   -> Y-90/INT-B           = 0
+  Y-90/INT-S                   -> Y-90/INT-B           = 0
+  Y-90/LNTH-F                  -> Y-90/LNTH-B          = 0
+  Y-90/LNTH-S                  -> Y-90/LNTH-B          = 0
   Y-90/ET1-F                   -> Y-90/Environment     = 0.6
   Y-90/ET1-S                   -> Y-90/Environment     = 0.6
   Y-90/Oralcavity              -> Y-90/Oesophagus-f    = 6480
@@ -292,6 +376,16 @@ Transfers:
   Y-90/ETseq-S                 -> Y-90/Blood1          = 0
   Y-90/LNET-S                  -> Y-90/Blood1          = 0
   Y-90/LNTH-S                  -> Y-90/Blood1          = 0
+  Y-90/ALV-B                   -> Y-90/Blood1          = 0
+  Y-90/INT-B                   -> Y-90/Blood1          = 0
+  Y-90/bb-B                    -> Y-90/Blood1          = 0
+  Y-90/bbseq-B                 -> Y-90/Blood1          = 0
+  Y-90/BB-B                    -> Y-90/Blood1          = 0
+  Y-90/BBseq-B                 -> Y-90/Blood1          = 0
+  Y-90/ET2-B                   -> Y-90/Blood1          = 0
+  Y-90/ETseq-B                 -> Y-90/Blood1          = 0
+  Y-90/LNET-B                  -> Y-90/Blood1          = 0
+  Y-90/LNTH-B                  -> Y-90/Blood1          = 0
   Y-90/SI-con                  -> Y-90/Blood1          = 0.0006000600060006
   Y-90/SI-conRe                -> Y-90/Blood1          = 0.0006000600060006
   Y-90/Blood2                  -> Y-90/Blood1          = 0.462
@@ -308,15 +402,15 @@ Transfers:
   Y-90/<decay_from_Sr-90/ST1>  -> Y-90/Blood1          = 0.23105
   Y-90/<decay_from_Sr-90/ST2>  -> Y-90/Blood1          = 0.23105
   Y-90/Blood1                  -> Y-90/Blood2          = 0.498
-  Y-90/Blood1                  -> Y-90/ST0             = 3.652
-  Y-90/Blood1                  -> Y-90/ST1             = 1.328
+  Y-90/Blood1                  -> Y-90/C-bone-S        = 3.32
+  Y-90/Blood1                  -> Y-90/T-bone-S        = 3.32
+  Y-90/C-bone-S                -> Y-90/C-bone-V        = 4.11E-05
+  Y-90/T-bone-S                -> Y-90/T-bone-V        = 0.000247
   Y-90/Blood1                  -> Y-90/Liver0          = 1.66
   Y-90/Liver0                  -> Y-90/Liver1          = 0.116
   Y-90/Blood1                  -> Y-90/Kidneys         = 0.166
-  Y-90/Blood1                  -> Y-90/C-bone-S        = 3.32
-  Y-90/C-bone-S                -> Y-90/C-bone-V        = 4.11E-05
-  Y-90/Blood1                  -> Y-90/T-bone-S        = 3.32
-  Y-90/T-bone-S                -> Y-90/T-bone-V        = 0.000247
+  Y-90/Blood1                  -> Y-90/ST0             = 3.652
+  Y-90/Blood1                  -> Y-90/ST1             = 1.328
 
 Nuclide: Sr-90
 
@@ -336,7 +430,7 @@ ET1-bas    1.77131742E-16 2.33477894E-16
 ET2-bas    1.82251213E-16 2.33878094E-16
 LN-ET      4.28404909E-17 7.48994064E-17
 Bronch-bas 4.68031635E-16 5.63740923E-16
-Bronch-sec 4.67542546E-16 5.53501309E-16
+Bronch-sec 4.62621085E-16 5.58330037E-16
 Bchiol-sec 2.82811267E-16 3.10861606E-16
 AI         2.29275783E-16 2.81243823E-16
 LN-Th      3.50525390E-17 7.16259229E-17
@@ -387,7 +481,7 @@ ET1-bas    7.74862674E-16 1.34429366E-15
 ET2-bas    9.53926291E-16 1.36708658E-15
 LN-ET      1.05925509E-15 1.66025431E-15
 Bronch-bas 1.68549229E-15 2.26921644E-15
-Bronch-sec 1.67990748E-15 2.24175670E-15
+Bronch-sec 1.66987886E-15 2.25772318E-15
 Bchiol-sec 1.36637649E-15 1.47366381E-15
 AI         1.16302718E-15 1.44542606E-15
 LN-Th      8.65293518E-16 1.51203002E-15
