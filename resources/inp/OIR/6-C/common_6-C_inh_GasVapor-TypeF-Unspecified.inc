@@ -1,16 +1,17 @@
 [include:common_6-C_parameter.inc]
 
 [parameter]
+  # ICRP Publ.134 p.52 Table 3.2 / Unspecified, Absorption type F
   # ICRP Publ.134 p.53 Table 3.3 / Inhaled particulate materials, Absorption type F
 
-  $fr = 1
-  $sr = 100
-  $ss =   0
-  $fb = 0                   # footnote†
-  $sb = 0                   # footnote†
+  $fr = 1           # Table 3.3
+  $sr = 100         # Table 3.3
+  $ss =   0         # Table 3.3
+  $fb = 0           # Table 3.3 footnote†
+  $sb = 0           # Table 3.3 footnote†
 
-  ${C}/fA    = 0.99 # ≒1           # ICRP Publ.134 p.52 Table 3.2 / Unspecified, Absorption type F
-  ${C}/fA_Re = fA_MaxValueOfIng     # footnote††
+  ${C}/fA    = 0.99 # ≒1
+  ${C}/fA_Re = fA_MaxValueOfIng     # Table 3.3 footnote††
 
 
 [intake]
@@ -19,7 +20,7 @@
 #---------------------+-------------------
 
 # ICRP Publ.130 p.62 Para.92
-# ICRP Publ.134 p.52 Table 3.2
+# ICRP Publ.134 p.52 Table 3.2 / Unspecified, Absorption type F
   ET1-F                 $(      fr  *                  0% )
   ET2-F                 $(      fr  * (100% - 0.2%) * 20% )
   ETseq-F               $(      fr  *         0.2%  * 20% )
