@@ -1,6 +1,8 @@
 [include:common_53-I_parameter.inc]
 
 [parameter]
+  # ICRP Publ.137 p.96 Table 5.2 footnote‡, footnote§
+
   ${*}/fA    = fA_MaxValueOfIng
   ${*}/fA_Re = fA_MaxValueOfIng
 
@@ -10,7 +12,7 @@
 # To                  | Transfer Coef.[%]
 #---------------------+-------------------
 
-# ICRP Publ.137 p.96 Table 5.2
+# ICRP Publ.137 p.96 Table 5.2 / Abosorption Type V
 # ICRP Publ.137 p.93 Para.188,189
   $Blood                  70%
   Exhalation              30%
