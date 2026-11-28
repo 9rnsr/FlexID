@@ -19,7 +19,7 @@ internal class Program_Run
         Arity = ArgumentArity.OneOrMore,
     };
 
-    static readonly Option<Regex[]> InputPatternOption = new("--pattern", "-p")
+    static readonly Option<Regex[]> InputPatternOption = new("--regex", "-x")
     {
         HelpName = "regex",
         Description = "The regular-expression pattern to match built-in input files",
@@ -60,6 +60,17 @@ internal class Program_Run
         Description = "The commitment period, unit=[days, months, years]",
     };
 
+    static readonly Option<string[]> ParameterOption = new("--parameter", "-p")
+    {
+        HelpName = "name=value",
+        Description = "The additional parameter for the calculation",
+    };
+
+    static readonly Option<bool?> DryRunOption = new("--dry-run")
+    {
+        Description = "Perform a dry run without actually executing the calculation",
+    };
+
     static Program_Run()
     {
         OutputDirectoryOption.AcceptLegalFilePathsOnly();
@@ -76,6 +87,8 @@ internal class Program_Run
             ComputeTimeMeshFileOption,
             OutputTimieMeshFileOption,
             CommitmentPeriodOption,
+            ParameterOption,
+            DryRunOption,
         };
 
         Command.Validators.Add(Validate);
@@ -124,30 +137,73 @@ internal class Program_Run
                 new FileInfo(Path.Combine(AppResource.BaseDir, @"lib\TimeMesh\out-time-OIR.dat"));
         var commitmentPeriod = parseResult.GetValue(CommitmentPeriodOption) ?? "50years";
 
-        // TODO: customize with options.
-        var outputDose = true;
-        var outputDoseRate = true;
-        var outputRetention = true;
-        var outputCumulative = true;
+        bool dryRun = parseResult.GetValue(DryRunOption) ?? false;
 
-        if (patterns.Length != 0)
+        bool? outputDose = null;
+        bool? outputDoseRate = null;
+        bool? outputRetention = null;
+        bool? outputCumulative = null;
+        bool? outputAtoms = null;
+
+        bool? printCompartments = null;
+        bool? printTransfers = null;
+        bool? printScoefficients = null;
+
+        foreach (var parameter in parseResult.GetValue(ParameterOption) ?? [])
+        {
+            var parts = parameter.Split('=', 2);
+            if (parts.Length != 2)
+                continue;
+
+            var name = parts[0];
+            var value = parts[1];
+
+            switch (name)
+            {
+                case nameof(InputData.OutputDose):
+                    outputDose = bool.Parse(value);
+                    break;
+                case nameof(InputData.OutputDoseRate):
+                    outputDoseRate = bool.Parse(value);
+                    break;
+                case nameof(InputData.OutputRetention):
+                    outputRetention = bool.Parse(value);
+                    break;
+                case nameof(InputData.OutputCumulative):
+                    outputCumulative = bool.Parse(value);
+                    break;
+                case nameof(InputData.OutputAtoms):
+                    outputAtoms = bool.Parse(value);
+                    break;
+
+                case nameof(InputData.PrintCompartments):
+                    printCompartments = bool.Parse(value);
+                    break;
+                case nameof(InputData.PrintTransfers):
+                    printTransfers = bool.Parse(value);
+                    break;
+                case nameof(InputData.PrintScoefficients):
+                    printScoefficients = bool.Parse(value);
+                    break;
+            }
+        }
+
+        if (inputs.Length == 0)
         {
             bool IsMatch(string path) =>
+                patterns.Length == 0 ||
                 patterns.Any(pattern => pattern.IsMatch(Path.GetFileNameWithoutExtension(path)));
             try
             {
                 var dirPath = Path.Combine(AppResource.BaseDir, @"inp\OIR");
-                inputs = Directory.EnumerateFiles(dirPath, "*.inp", SearchOption.AllDirectories)
-                    .Where(IsMatch).Select(path => new FileInfo(path)).ToArray();
+                inputs = [.. Directory.EnumerateFiles(dirPath, "*.inp", SearchOption.AllDirectories)
+                    .Where(IsMatch).Select(path => new FileInfo(path))];
             }
             catch (Exception e) when (e is IOException || e is SystemException)
             {
                 // dirPathが存在しない場合など。
                 throw new Exception("Failed to enumerate built-in inputs");
             }
-
-            //outputDoseRate = false;
-            //outputCumulative = false;
         }
 
         if (outputs.Count() == 0)
@@ -190,10 +246,16 @@ internal class Program_Run
 
             var reader = new InputDataReader_OIR(target.Input.FullName);
             var data = reader.Read();
-            data.OutputDose = outputDose;
-            data.OutputDoseRate = outputDoseRate;
-            data.OutputRetention = outputRetention;
-            data.OutputCumulative = outputCumulative;
+
+            data.OutputDose = outputDose ?? data.OutputDose;
+            data.OutputDoseRate = outputDoseRate ?? data.OutputDoseRate;
+            data.OutputRetention = outputRetention ?? data.OutputRetention;
+            data.OutputCumulative = outputCumulative ?? data.OutputCumulative;
+            data.OutputAtoms = outputAtoms ?? data.OutputAtoms;
+
+            data.PrintCompartments = printCompartments ?? data.PrintCompartments;
+            data.PrintTransfers = printTransfers ?? data.PrintTransfers;
+            data.PrintScoefficients = printScoefficients ?? data.PrintScoefficients;
 
             var main = new MainRoutine_OIR(data)
             {
@@ -202,6 +264,7 @@ internal class Program_Run
                 ComputeTimeMesh  /**/= new TimeMesh(computeTimeMeshPath.FullName),
                 OutputTimeMesh   /**/= new TimeMesh(outputTimeMeshPath.FullName),
                 CommitmentPeriod /**/= TimeMesh.CommitmentPeriodToSeconds(commitmentPeriod),
+                DryRun           /**/= dryRun,
             };
 
             main.Start(cancellationToken);
