@@ -1,0 +1,8 @@
+[title]
+Fr-222 Inhalation, Aerosols Type F
+
+[nuclide]
+  Fr-222  Ra-222  Rn-218  Po-214
+  Pb-210  Bi-210  Po-210  Tl-206
+
+[include:../common_87-Fr_inh_Aerosols-TypeF.inc]
