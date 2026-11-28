@@ -1,6 +1,8 @@
 [include:common_6-C_parameter.inc]
 
 [parameter]
+  # ICRP Publ.134 p.52 Table 3.2 footnote§, footnote**
+
   ${C}/fA    = fA_MaxValueOfIng
   ${C}/fA_Re = fA_MaxValueOfIng
 
@@ -10,7 +12,7 @@
 # To                  | Transfer Coef.[%]
 #---------------------+-------------------
 
-# ICRP Publ.134 p.52 Table 3.2
+# ICRP Publ.134 p.52 Table 3.2 / Carbon dioxide, Absorption type V
 # ICRP Publ.134 p.53 Para.87
   $Blood                 100%
   Environment              0%
