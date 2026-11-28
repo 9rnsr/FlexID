@@ -19,7 +19,7 @@ internal class Program_Run
         Arity = ArgumentArity.OneOrMore,
     };
 
-    static readonly Option<Regex[]> InputPatternOption = new("--pattern", "-p")
+    static readonly Option<Regex[]> InputPatternOption = new("--regex", "-x")
     {
         HelpName = "regex",
         Description = "The regular-expression pattern to match built-in input files",
@@ -130,15 +130,16 @@ internal class Program_Run
         var outputRetention = true;
         var outputCumulative = true;
 
-        if (patterns.Length != 0)
+        if (inputs.Length == 0)
         {
             bool IsMatch(string path) =>
+                patterns.Length == 0 ||
                 patterns.Any(pattern => pattern.IsMatch(Path.GetFileNameWithoutExtension(path)));
             try
             {
                 var dirPath = Path.Combine(AppResource.BaseDir, @"inp\OIR");
-                inputs = Directory.EnumerateFiles(dirPath, "*.inp", SearchOption.AllDirectories)
-                    .Where(IsMatch).Select(path => new FileInfo(path)).ToArray();
+                inputs = [.. Directory.EnumerateFiles(dirPath, "*.inp", SearchOption.AllDirectories)
+                    .Where(IsMatch).Select(path => new FileInfo(path))];
             }
             catch (Exception e) when (e is IOException || e is SystemException)
             {
