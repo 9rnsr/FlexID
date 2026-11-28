@@ -60,6 +60,12 @@ internal class Program_Run
         Description = "The commitment period, unit=[days, months, years]",
     };
 
+    static readonly Option<string[]> ParameterOption = new("--parameter", "-p")
+    {
+        HelpName = "name=value",
+        Description = "The additional parameter for the calculation",
+    };
+
     static Program_Run()
     {
         OutputDirectoryOption.AcceptLegalFilePathsOnly();
@@ -76,6 +82,7 @@ internal class Program_Run
             ComputeTimeMeshFileOption,
             OutputTimieMeshFileOption,
             CommitmentPeriodOption,
+            ParameterOption,
         };
 
         Command.Validators.Add(Validate);
@@ -124,11 +131,54 @@ internal class Program_Run
                 new FileInfo(Path.Combine(AppResource.BaseDir, @"lib\TimeMesh\out-time-OIR.dat"));
         var commitmentPeriod = parseResult.GetValue(CommitmentPeriodOption) ?? "50years";
 
-        // TODO: customize with options.
-        var outputDose = true;
-        var outputDoseRate = true;
-        var outputRetention = true;
-        var outputCumulative = true;
+        bool? outputDose = null;
+        bool? outputDoseRate = null;
+        bool? outputRetention = null;
+        bool? outputCumulative = null;
+        bool? outputAtoms = null;
+
+        bool? printCompartments = null;
+        bool? printTransfers = null;
+        bool? printScoefficients = null;
+
+        foreach (var parameter in parseResult.GetValue(ParameterOption) ?? [])
+        {
+            var parts = parameter.Split('=', 2);
+            if (parts.Length != 2)
+                continue;
+
+            var name = parts[0];
+            var value = parts[1];
+
+            switch (name)
+            {
+                case nameof(InputData.OutputDose):
+                    outputDose = bool.Parse(value);
+                    break;
+                case nameof(InputData.OutputDoseRate):
+                    outputDoseRate = bool.Parse(value);
+                    break;
+                case nameof(InputData.OutputRetention):
+                    outputRetention = bool.Parse(value);
+                    break;
+                case nameof(InputData.OutputCumulative):
+                    outputCumulative = bool.Parse(value);
+                    break;
+                case nameof(InputData.OutputAtoms):
+                    outputAtoms = bool.Parse(value);
+                    break;
+
+                case nameof(InputData.PrintCompartments):
+                    printCompartments = bool.Parse(value);
+                    break;
+                case nameof(InputData.PrintTransfers):
+                    printTransfers = bool.Parse(value);
+                    break;
+                case nameof(InputData.PrintScoefficients):
+                    printScoefficients = bool.Parse(value);
+                    break;
+            }
+        }
 
         if (inputs.Length == 0)
         {
@@ -146,9 +196,6 @@ internal class Program_Run
                 // dirPathが存在しない場合など。
                 throw new Exception("Failed to enumerate built-in inputs");
             }
-
-            //outputDoseRate = false;
-            //outputCumulative = false;
         }
 
         if (outputs.Count() == 0)
@@ -191,10 +238,16 @@ internal class Program_Run
 
             var reader = new InputDataReader_OIR(target.Input.FullName);
             var data = reader.Read();
-            data.OutputDose = outputDose;
-            data.OutputDoseRate = outputDoseRate;
-            data.OutputRetention = outputRetention;
-            data.OutputCumulative = outputCumulative;
+
+            data.OutputDose = outputDose ?? data.OutputDose;
+            data.OutputDoseRate = outputDoseRate ?? data.OutputDoseRate;
+            data.OutputRetention = outputRetention ?? data.OutputRetention;
+            data.OutputCumulative = outputCumulative ?? data.OutputCumulative;
+            data.OutputAtoms = outputAtoms ?? data.OutputAtoms;
+
+            data.PrintCompartments = printCompartments ?? data.PrintCompartments;
+            data.PrintTransfers = printTransfers ?? data.PrintTransfers;
+            data.PrintScoefficients = printScoefficients ?? data.PrintScoefficients;
 
             var main = new MainRoutine_OIR(data)
             {
