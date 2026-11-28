@@ -588,21 +588,16 @@ public class DecaySetTests
             {
                 errors.GetErrorLines().ShouldBe([]);
 
-                decaySet.DecayChains.Count.ShouldBe(2);
+                decaySet.DecayChains.Count.ShouldBe(1);
                 var chain1 = decaySet.DecayChains[0];
-                var chain2 = decaySet.DecayChains[1];
 
-                chain1[N1].ShouldBe((L3, C11));
-                chain1[N2].ShouldBe((L1, C21));
-                chain1[N3].ShouldBe((L1, C31));
+                chain1[N1].ShouldBe((L2, C11));
+                chain1[N2].ShouldBe((L3, C21));
+                chain1[N3].ShouldBe((L2, C31));
 
-                chain2[N1].ShouldBe((L2, C11));
-                chain2[N2].ShouldBe((L3, C21));
-                chain2[N3].ShouldBe((L2, C31));
-
-                decaySet.JointChains[C11].ShouldBe([chain1, chain2], ignoreOrder: true);
-                decaySet.JointChains[C21].ShouldBe([chain1, chain2], ignoreOrder: true);
-                decaySet.JointChains[C31].ShouldBe([chain1, chain2], ignoreOrder: true);
+                decaySet.JointChains[C11].ShouldBe([chain1], ignoreOrder: true);
+                decaySet.JointChains[C21].ShouldBe([chain1], ignoreOrder: true);
+                decaySet.JointChains[C31].ShouldBe([chain1], ignoreOrder: true);
             }
         }
 
@@ -654,21 +649,16 @@ public class DecaySetTests
             {
                 errors.GetErrorLines().ShouldBe([]);
 
-                decaySet.DecayChains.Count.ShouldBe(2);
+                decaySet.DecayChains.Count.ShouldBe(1);
                 var chain1 = decaySet.DecayChains[0];
-                var chain2 = decaySet.DecayChains[1];
 
                 chain1[N1].ShouldBe((L1, C11));
                 chain1[N2].ShouldBe((L3, C21));
                 chain1[N3].ShouldBe((L1, C31));
 
-                chain2[N1].ShouldBe((L3, C11));
-                chain2[N2].ShouldBe((L2, C21));
-                chain2[N3].ShouldBe((L2, C31));
-
-                decaySet.JointChains[C11].ShouldBe([chain1, chain2], ignoreOrder: true);
-                decaySet.JointChains[C21].ShouldBe([chain1, chain2], ignoreOrder: true);
-                decaySet.JointChains[C31].ShouldBe([chain1, chain2], ignoreOrder: true);
+                decaySet.JointChains[C11].ShouldBe([chain1], ignoreOrder: true);
+                decaySet.JointChains[C21].ShouldBe([chain1], ignoreOrder: true);
+                decaySet.JointChains[C31].ShouldBe([chain1], ignoreOrder: true);
             }
         }
 
@@ -1272,25 +1262,20 @@ public class DecaySetTests
             {
                 errors.GetErrorLines().ShouldBe([]);
 
-                decaySet.DecayChains.Count.ShouldBe(2);
+                decaySet.DecayChains.Count.ShouldBe(1);
                 var chain1 = decaySet.DecayChains[0];
-                var chain2 = decaySet.DecayChains[1];
 
                 // d31a, d31bは1つにマージされる。
                 var d31 = decaySet.AfterDecayPath.First(p => p.Value.Outflow == (123m, C31)).Key;
                 decaySet.AfterDecayPath.Keys.ShouldBe([d31]);
 
-                chain1[N1].ShouldBe((L3, C11));
-                chain1[N2].ShouldBe((L1, C21));
-                chain1[N3].ShouldBe((L1, d31));
+                chain1[N1].ShouldBe((L2, C11));
+                chain1[N2].ShouldBe((L3, C21));
+                chain1[N3].ShouldBe((L2, d31));
 
-                chain2[N1].ShouldBe((L2, C11));
-                chain2[N2].ShouldBe((L3, C21));
-                chain2[N3].ShouldBe((L2, d31));
-
-                decaySet.JointChains[C11].ShouldBe([chain1, chain2], ignoreOrder: true);
-                decaySet.JointChains[C21].ShouldBe([chain1, chain2], ignoreOrder: true);
-                decaySet.JointChains[d31].ShouldBe([chain1, chain2], ignoreOrder: true);
+                decaySet.JointChains[C11].ShouldBe([chain1], ignoreOrder: true);
+                decaySet.JointChains[C21].ShouldBe([chain1], ignoreOrder: true);
+                decaySet.JointChains[d31].ShouldBe([chain1], ignoreOrder: true);
             }
         }
 
@@ -1391,9 +1376,8 @@ public class DecaySetTests
             {
                 errors.GetErrorLines().ShouldBe([]);
 
-                decaySet.DecayChains.Count.ShouldBe(2);
+                decaySet.DecayChains.Count.ShouldBe(1);
                 var chain1 = decaySet.DecayChains[0];
-                var chain2 = decaySet.DecayChains[1];
 
                 // d31a, d31bは1つにマージされる。
                 var d31 = decaySet.AfterDecayPath.First(p => p.Value.Outflow == (123m, C31)).Key;
@@ -1403,13 +1387,9 @@ public class DecaySetTests
                 chain1[N2].ShouldBe((L3, C21));
                 chain1[N3].ShouldBe((L1, d31));
 
-                chain2[N1].ShouldBe((L3, C11));
-                chain2[N2].ShouldBe((L2, C21));
-                chain2[N3].ShouldBe((L2, d31));
-
-                decaySet.JointChains[C11].ShouldBe([chain1, chain2], ignoreOrder: true);
-                decaySet.JointChains[C21].ShouldBe([chain1, chain2], ignoreOrder: true);
-                decaySet.JointChains[d31].ShouldBe([chain1, chain2], ignoreOrder: true);
+                decaySet.JointChains[C11].ShouldBe([chain1], ignoreOrder: true);
+                decaySet.JointChains[C21].ShouldBe([chain1], ignoreOrder: true);
+                decaySet.JointChains[d31].ShouldBe([chain1], ignoreOrder: true);
             }
         }
     }

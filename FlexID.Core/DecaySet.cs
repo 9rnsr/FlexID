@@ -359,6 +359,26 @@ public class DecaySet
                     return;
                 }
             }
+
+            // organFrom,organTo位置を共有する崩壊系列の中で、一方がもう片方の部分集合となるものを重複として削減する。
+            for (var i = 0; i < chainsMerged.Count; i++)
+            {
+                var chain = chainsMerged[i];
+                for (var j = chainsMerged.Count - 1; j > i; j--)
+                {
+                    var chainX = chainsMerged[j];
+                    if (chainX.IsSubsetOf(chain))
+                    {
+                        chainsMerged.RemoveAt(j);
+                        DecayChains.Remove(chainX);
+                        foreach (var (_, organ) in chainX.Compartments)
+                        {
+                            if (organ is not null)
+                                JointChains[organ].Remove(chainX);
+                        }
+                    }
+                }
+            }
         }
 
         void ConflictDecayPathsError((Location Loc, Organ Organ) decay1, (Location Loc, Organ Organ) decay2)
