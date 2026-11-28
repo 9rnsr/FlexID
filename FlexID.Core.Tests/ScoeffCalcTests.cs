@@ -10,8 +10,11 @@ public class ScoeffCalcTests
     {
         var sourceRegions = SAFDataReader.ReadSourceRegions();
         var targetRegions = SAFDataReader.ReadTargetRegions();
-        safdataAM = SAFDataReader.ReadSAF(Sex.Male, sourceRegions, targetRegions);
-        safdataAF = SAFDataReader.ReadSAF(Sex.Female, sourceRegions, targetRegions);
+
+        // SAF計算テストでは、新しい方のSAFデータを使用する。
+        var libDir = Path.Combine(AppResource.BaseDir, "lib", "SAF-new");
+        safdataAM = SAFDataReader.ReadSAF(Sex.Male, sourceRegions, targetRegions, libDir);
+        safdataAF = SAFDataReader.ReadSAF(Sex.Female, sourceRegions, targetRegions, libDir);
     }
 
     [TestMethod]
