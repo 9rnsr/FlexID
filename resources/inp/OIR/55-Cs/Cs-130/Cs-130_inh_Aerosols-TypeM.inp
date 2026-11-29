@@ -1,0 +1,7 @@
+[title]
+Cs-130 Inhalation, Aerosols Type M
+
+[nuclide]
+  Cs-130
+
+[include:../common_55-Cs_inh_Aerosols-TypeM.inc]

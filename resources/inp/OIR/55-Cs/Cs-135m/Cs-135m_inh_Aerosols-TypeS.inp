@@ -1,0 +1,7 @@
+[title]
+Cs-135m Inhalation, Aerosols Type S
+
+[nuclide]
+  Cs-135m  Cs-135
+
+[include:../common_55-Cs_inh_Aerosols-TypeS.inc]

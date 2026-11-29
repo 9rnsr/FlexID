@@ -1,0 +1,7 @@
+[title]
+Cs-134m Injection
+
+[nuclide]
+  Cs-134m  Cs-134
+
+[include:../common_55-Cs_inj.inc]

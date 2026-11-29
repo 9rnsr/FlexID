@@ -1,0 +1,7 @@
+[title]
+Cs-134m Inhalation, Aerosols Type F
+
+[nuclide]
+  Cs-134m  Cs-134
+
+[include:../common_55-Cs_inh_Aerosols-TypeF.inc]

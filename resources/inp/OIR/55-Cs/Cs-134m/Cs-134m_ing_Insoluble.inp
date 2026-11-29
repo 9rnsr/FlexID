@@ -1,0 +1,7 @@
+[title]
+Cs-134m Ingestion, Insoluble
+
+[nuclide]
+  Cs-134m  Cs-134
+
+[include:../common_55-Cs_ing_Insoluble.inc]
