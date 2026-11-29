@@ -1,0 +1,7 @@
+[title]
+Ba-133m Inhalation, Aerosols Type F
+
+[nuclide]
+  Ba-133m  Ba-133
+
+[include:../common_56-Ba_inh_Aerosols-TypeF.inc]

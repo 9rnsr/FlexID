@@ -1,0 +1,7 @@
+[title]
+Ba-129 Ingestion, Insoluble
+
+[nuclide]
+  Ba-129  Cs-129
+
+[include:../common_56-Ba_ing_Insoluble.inc]

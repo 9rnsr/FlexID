@@ -1,0 +1,7 @@
+[title]
+Ba-127 Ingestion, Soluble
+
+[nuclide]
+  Ba-127  Cs-127
+
+[include:../common_56-Ba_ing_Soluble.inc]

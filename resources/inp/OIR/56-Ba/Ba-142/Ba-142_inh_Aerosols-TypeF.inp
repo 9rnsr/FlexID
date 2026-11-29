@@ -1,0 +1,7 @@
+[title]
+Ba-142 Inhalation, Aerosols Type F
+
+[nuclide]
+  Ba-142  La-142
+
+[include:../common_56-Ba_inh_Aerosols-TypeF.inc]

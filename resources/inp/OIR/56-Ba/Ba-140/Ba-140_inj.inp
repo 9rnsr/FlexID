@@ -1,0 +1,7 @@
+[title]
+Ba-140 Injection
+
+[nuclide]
+  Ba-140  La-140
+
+[include:../common_56-Ba_inj.inc]

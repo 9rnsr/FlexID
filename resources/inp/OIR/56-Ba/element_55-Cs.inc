@@ -100,3 +100,43 @@
   RS-wall                 RS-con                    0.21
   Other1                  Plasma                    0.762
   Other2                  Plasma                    0.00141
+
+# ICRP Publ.137 p.175 Para.353
+# > (353) The radioactive progeny addressed in the derivation of dose coefficients for
+# > radioisotopes of barium are isotopes of barium, caesium, lanthanum, and cerium.
+# > (353) バリウムの放射性同位体の線量係数を導出する際に考慮される放射性娘核種は、
+# > バリウム、セシウム、ランタン、およびセリウムの同位体です。
+
+# ICRP Publ.137 p.176 Para.355
+# > (355) A caesium atom produced in a soft tissue compartment of the barium model
+# > is assumed to transfer to the plasma compartment of the characteristic model for
+# > caesium at the rate 1000 d⁻¹, a default value used in this publication to describe rapid
+# > biological transfer. Caesium produced in a bone volume compartment of the barium
+# > model transfers to the central blood compartment at the rate of bone turnover.
+# > Caesium produced in a bone surface compartment transfers to plasma at the rate
+# > of removal from bone surface compartments given in the characteristic model for
+# > caesium (0.212 d⁻¹). A caesium atom produced in the blood compartment of the
+# > barium model is assumed to be produced in the plasma compartment of the characteristic
+# > model for caesium.
+# > (355) バリウムモデルの軟組織コンパートメントで生成されたセシウム原子は、セシウムに
+# > 関する特性モデルの血漿コンパートメントへ、1000 d⁻¹の速度で移行すると仮定されます。
+# > この値は、急速な生物学的移行を記述するために本報告書で用いられるデフォルト値です。
+# > バリウムモデルの骨体積コンパートメントで生成されたセシウムは、骨代謝回転の速度で
+# > 中心血液コンパートメントへ移行します。骨表面コンパートメントで生成されたセシウムは、
+# > セシウムに関する特性モデルにおいて規定されている骨表面コンパートメントからの
+# > 除去速度（0.212 d⁻¹）で、血漿へ移行します。バリウムモデルの血液コンパートメントで
+# > 生成されたセシウム原子は、セシウムに関する特性モデルの血漿コンパートメントで
+# > 生成されたものとみなされます。
+
+  {Ba}/Plasma             Plasma                    ---
+
+  {Ba}/C-bone-S           Plasma                    0.212
+  {Ba}/T-bone-S           Plasma                    0.212
+  {Ba}/Exch-C-bone-V      Plasma                $( 3% / 365)
+  {Ba}/Exch-T-bone-V      Plasma                $(18% / 365)
+  {Ba}/Noch-C-bone-V      Plasma                $( 3% / 365)
+  {Ba}/Noch-T-bone-V      Plasma                $(18% / 365)
+
+  {Ba}/ST0                Plasma                 1000
+  {Ba}/ST1                Plasma                 1000
+  {Ba}/ST2                Plasma                 1000

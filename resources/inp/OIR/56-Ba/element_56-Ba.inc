@@ -43,3 +43,36 @@
   Exch-C-bone-V           Noch-C-bone-V             0.0042
   Noch-C-bone-V           Plasma                    0.0000821
   Noch-T-bone-V           Plasma                    0.000493
+
+$if progeny
+
+# ICRP Publ.137 p.175 Para.353
+# > (353) The radioactive progeny addressed in the derivation of dose coefficients for
+# > radioisotopes of barium are isotopes of barium, caesium, lanthanum, and cerium.
+# > (353) バリウムの放射性同位体の線量係数を導出する際に考慮される放射性娘核種は、
+# > バリウム、セシウム、ランタン、およびセリウムの同位体です。
+
+# ICRP Publ.137 p.175 Para.354
+# > (354) Barium, caesium, lanthanum, and cerium atoms produced in vivo following
+# > intake of barium are assumed to follow the characteristic models for these elements
+# > (i.e. the models applied in the OIR series to these elements as parent radionuclides)
+# > from their time of production, insofar as application of this assumption is straightforward. ...
+# > (354) バリウムの摂取後に生体内で生成されるバリウム、セシウム、ランタン、および
+# > セリウムの各原子については、その生成時点から、それぞれの元素に固有のモデル
+# > （すなわち、OIRシリーズにおいて、親放射性核種としての各元素に適用されるモデル）に
+# > 従うものと仮定されます。ただし、この仮定の適用が明確に行える場合に限ります。 ...
+
+  {Ba}/Plasma             Plasma                    ---
+
+  {Ba}/C-bone-S           C-bone-S                  ---
+  {Ba}/T-bone-S           T-bone-S                  ---
+  {Ba}/Exch-C-bone-V      Exch-C-bone-V             ---
+  {Ba}/Exch-T-bone-V      Exch-T-bone-V             ---
+  {Ba}/Noch-C-bone-V      Noch-C-bone-V             ---
+  {Ba}/Noch-T-bone-V      Noch-T-bone-V             ---
+
+  {Ba}/ST0                ST0                       ---
+  {Ba}/ST1                ST1                       ---
+  {Ba}/ST2                ST2                       ---
+
+$endif

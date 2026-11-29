@@ -1,0 +1,7 @@
+[title]
+Ba-127 Injection
+
+[nuclide]
+  Ba-127  Cs-127
+
+[include:../common_56-Ba_inj.inc]
