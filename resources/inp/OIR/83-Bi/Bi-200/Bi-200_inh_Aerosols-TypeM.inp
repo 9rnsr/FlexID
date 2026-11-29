@@ -1,0 +1,7 @@
+[title]
+Bi-200 Inhalation, Aerosols Type M
+
+[nuclide]
+  Bi-200  Pb-200  Tl-200
+
+[include:../common_83-Bi_inh_Aerosols-TypeM.inc]

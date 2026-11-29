@@ -1,0 +1,7 @@
+[title]
+Bi-206 Inhalation, Aerosols Type M
+
+[nuclide]
+  Bi-206
+
+[include:../common_83-Bi_inh_Aerosols-TypeM.inc]
