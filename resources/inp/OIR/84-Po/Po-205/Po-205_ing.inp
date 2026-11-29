@@ -1,0 +1,7 @@
+[title]
+Po-205 Ingestion
+
+[nuclide]
+  Po-205  Bi-205  Pb-205  Pb-201  Tl-201
+
+[include:../common_84-Po_ing.inc]
