@@ -1,0 +1,7 @@
+[title]
+Cs-129 Inhalation, Aerosols Type S
+
+[nuclide]
+  Cs-129
+
+[include:../common_55-Cs_inh_Aerosols-TypeS.inc]

@@ -1,0 +1,7 @@
+[title]
+Cs-125 Injection
+
+[nuclide]
+  Cs-125  Xe-125  I-125
+
+[include:../common_55-Cs_inj.inc]

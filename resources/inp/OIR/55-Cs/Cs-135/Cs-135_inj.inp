@@ -1,0 +1,7 @@
+[title]
+Cs-135 Injection
+
+[nuclide]
+  Cs-135
+
+[include:../common_55-Cs_inj.inc]
