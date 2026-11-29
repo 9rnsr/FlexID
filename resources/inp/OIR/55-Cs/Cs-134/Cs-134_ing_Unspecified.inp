@@ -27,17 +27,11 @@ $endif
   acc   Oralcavity            O-cavity
   acc   Oesophagus-f          Oesophag-f
   acc   Oesophagus-s          Oesophag-s
-  acc   St-wall               St-wall
   acc   St-con                St-cont
-  acc   St-conRe              St-cont
-  acc   SI-wall               SI-wall
   acc   SI-con                SI-cont
   acc   SI-conRe              SI-cont
-  acc   RC-wall               RC-wall
   acc   RC-con                RC-cont
-  acc   LC-wall               LC-wall
   acc   LC-con                LC-cont
-  acc   RS-wall               RS-wall
   acc   RS-con                RS-cont
   exc   Faeces                ---
   acc   UB-con                UB-cont
@@ -45,11 +39,13 @@ $endif
 
   acc   Plasma                Blood
   acc   RBC                   Blood
+  acc   C-bone-S              C-bone-S
+  acc   T-bone-S              T-bone-S
+  acc   Muscle                Muscle
   acc   Liver                 Liver
   acc   Kidneys               Kidneys
   acc   Spleen                Spleen
   acc   Pancreas              Pancreas
-  acc   SkeletalMuscle        Muscle
   acc   Skin                  Skin
   acc   Adipose               Adipose
   acc   Brain                 Brain
@@ -57,8 +53,12 @@ $endif
   acc   Lung-Tis              Lung-Tis
   acc   R-marrow              R-marrow
   acc   Cartilage             Cartilage
-  acc   C-bone-S              C-bone-S
-  acc   T-bone-S              T-bone-S
+  acc   St-conRe              St-cont
+  acc   St-wall               St-wall
+  acc   SI-wall               SI-wall
+  acc   RC-wall               RC-wall
+  acc   LC-wall               LC-wall
+  acc   RS-wall               RS-wall
   acc   Other1                Other
   acc   Other2                Other
   exc   Excreta(sweat)        ---
@@ -75,12 +75,12 @@ $endif
   Oesophagus-s            St-con                 2160
   St-con                  SI-con                   20.57
   SI-con                  RC-con                    6
+  SI-conRe                RC-con                    6
   RC-con                  LC-con                    2
   LC-con                  RS-con                    2
   RS-con                  Faeces                    2
 
   St-conRe                SI-conRe                 20.57
-  SI-conRe                RC-con                    6
 
 # λ(SI->Blood) = fA * λ(SI->RC) / (1 - fA)
   SI-con                  Plasma                $(fA    * 6 / (1 - fA   ))
@@ -91,7 +91,7 @@ $endif
 
 # ICRP Publ.137 p.147 Table 6.3
   Plasma                  RBC                       1.8
-  Plasma                  SkeletalMuscle           30.0
+  Plasma                  Muscle                   30.0
   Plasma                  Liver                    19.5
   Plasma                  Kidneys                  67.1
   Plasma                  Spleen                    5.30
@@ -116,7 +116,7 @@ $endif
   Plasma                  Other1                    9.71
   Plasma                  Other2                    0.00353
   RBC                     Plasma                    0.257
-  SkeletalMuscle          Plasma                    0.0751
+  Muscle                  Plasma                    0.0751
   Liver                   Plasma                    2.14
   Liver                   SI-conRe                  0.113
   Kidneys                 UB-con                    1.68

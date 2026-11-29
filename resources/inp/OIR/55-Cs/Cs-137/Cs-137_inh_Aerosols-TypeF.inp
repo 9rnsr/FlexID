@@ -16,7 +16,8 @@ $if parent
 $else
   ${Ba}/fA_MaxValueOfIng = 0.2          # ICRP Publ.137 p.168 Table 7.2 / Ingested materials, Soluble forms
 
-  $fA = fr * fA_MaxValueOfIng
+  $fA    = fr * fA_MaxValueOfIng
+  $fA_Re =      fA_MaxValueOfIng
 $endif
 
 
@@ -79,17 +80,11 @@ $endif
   acc   Oralcavity            O-cavity
   acc   Oesophagus-f          Oesophag-f
   acc   Oesophagus-s          Oesophag-s
-  acc   St-wall               St-wall
   acc   St-con                St-cont
-  acc   St-conRe              St-cont
-  acc   SI-wall               SI-wall
   acc   SI-con                SI-cont
   acc   SI-conRe              SI-cont
-  acc   RC-wall               RC-wall
   acc   RC-con                RC-cont
-  acc   LC-wall               LC-wall
   acc   LC-con                LC-cont
-  acc   RS-wall               RS-wall
   acc   RS-con                RS-cont
   exc   Faeces                ---
   acc   UB-con                UB-cont
@@ -97,11 +92,13 @@ $endif
 
   acc   Plasma                Blood
   acc   RBC                   Blood
+  acc   C-bone-S              C-bone-S
+  acc   T-bone-S              T-bone-S
+  acc   Muscle                Muscle
   acc   Liver                 Liver
   acc   Kidneys               Kidneys
   acc   Spleen                Spleen
   acc   Pancreas              Pancreas
-  acc   SkeletalMuscle        Muscle
   acc   Skin                  Skin
   acc   Adipose               Adipose
   acc   Brain                 Brain
@@ -109,8 +106,12 @@ $endif
   acc   Lung-Tis              Lung-Tis
   acc   R-marrow              R-marrow
   acc   Cartilage             Cartilage
-  acc   C-bone-S              C-bone-S
-  acc   T-bone-S              T-bone-S
+  acc   St-conRe              St-cont
+  acc   St-wall               St-wall
+  acc   SI-wall               SI-wall
+  acc   RC-wall               RC-wall
+  acc   LC-wall               LC-wall
+  acc   RS-wall               RS-wall
   acc   Other1                Other
   acc   Other2                Other
   exc   Excreta(sweat)        ---
@@ -175,12 +176,12 @@ $endif
   Oesophagus-s            St-con                 2160
   St-con                  SI-con                   20.57
   SI-con                  RC-con                    6
+  SI-conRe                RC-con                    6
   RC-con                  LC-con                    2
   LC-con                  RS-con                    2
   RS-con                  Faeces                    2
 
   St-conRe                SI-conRe                 20.57
-  SI-conRe                RC-con                    6
 
 # λ(SI->Blood) = fA * λ(SI->RC) / (1 - fA)
   SI-con                  Plasma                $(fA    * 6 / (1 - fA   ))
@@ -191,7 +192,7 @@ $endif
 
 # ICRP Publ.137 p.147 Table 6.3
   Plasma                  RBC                       1.8
-  Plasma                  SkeletalMuscle           30.0
+  Plasma                  Muscle                   30.0
   Plasma                  Liver                    19.5
   Plasma                  Kidneys                  67.1
   Plasma                  Spleen                    5.30
@@ -216,7 +217,7 @@ $endif
   Plasma                  Other1                    9.71
   Plasma                  Other2                    0.00353
   RBC                     Plasma                    0.257
-  SkeletalMuscle          Plasma                    0.0751
+  Muscle                  Plasma                    0.0751
   Liver                   Plasma                    2.14
   Liver                   SI-conRe                  0.113
   Kidneys                 UB-con                    1.68
@@ -287,6 +288,7 @@ $endif
   acc   Oesophagus-s          Oesophag-s
   acc   St-con                St-cont
   acc   SI-con                SI-cont
+  acc   SI-conRe              SI-cont
   acc   RC-con                RC-cont
   acc   LC-con                LC-cont
   acc   RS-con                RS-cont
@@ -295,10 +297,18 @@ $endif
   exc   Urine                 ---
 
   acc   Plasma                Blood
+  acc   C-bone-S              C-bone-S
+  acc   T-bone-S              T-bone-S
+  acc   Exch-C-bone-V         C-bone-V
+  acc   Exch-T-bone-V         T-bone-V
+  acc   Noch-C-bone-V         C-bone-V
+  acc   Noch-T-bone-V         T-bone-V
+  acc   R-marrow              R-marrow
+  acc   Cartilage             Cartilage
   acc   Ht-wall               Ht-wall
   acc   Liver                 Liver
   acc   Kidneys               Kidneys
-  acc   SkeletalMuscle        Muscle
+  acc   Muscle                Muscle
   acc   St-wall               St-wall
   acc   SI-wall               SI-wall
   acc   RC-wall               RC-wall
@@ -307,18 +317,10 @@ $endif
   acc   Spleen                Spleen
   acc   Pancreas              Pancreas
   acc   Brain                 Brain
-  acc   R-marrow              R-marrow
   acc   Skin                  Skin
   acc   Lung-Tis              Lung-Tis
   acc   Adipose               Adipose
-  acc   T-bone-S              T-bone-S
-  acc   C-bone-S              C-bone-S
   acc   Other                 Other
-  acc   Cartilage             Cartilage
-  acc   Exch-T-bone-V         T-bone-V
-  acc   Exch-C-bone-V         C-bone-V
-  acc   Noch-T-bone-V         T-bone-V
-  acc   Noch-C-bone-V         C-bone-V
 
 [Ba-137m:transfer]
 #-----------------------+---------------------+--------------------
@@ -348,14 +350,14 @@ $endif
   Cs-137/ALV-S            ALV-S                     ---
   Cs-137/INT-S            INT-S                     ---
   Cs-137/LNTH-S           LNTH-S                    ---
+  Cs-137/Environment      Environment               ---
 
   Cs-137/Oralcavity       Oralcavity                ---
   Cs-137/Oesophagus-f     Oesophagus-f              ---
   Cs-137/Oesophagus-s     Oesophagus-s              ---
   Cs-137/St-con           St-con                    ---
-  Cs-137/St-conRe         St-con                    ---
   Cs-137/SI-con           SI-con                    ---
-  Cs-137/SI-conRe         SI-con                    ---
+  Cs-137/SI-conRe         SI-conRe                  ---
   Cs-137/RC-con           RC-con                    ---
   Cs-137/LC-con           LC-con                    ---
   Cs-137/RS-con           RS-con                    ---
@@ -363,9 +365,11 @@ $endif
   Cs-137/UB-con           UB-con                    ---
   Cs-137/Urine            Urine                     ---
 
+  Cs-137/St-conRe         St-con                    ---
+
   Cs-137/Plasma           Plasma                    ---
-  Cs-137/T-bone-S         T-bone-S                  ---
   Cs-137/C-bone-S         C-bone-S                  ---
+  Cs-137/T-bone-S         T-bone-S                  ---
 
 # ICRP Publ.130 p.65 Fig.3.4
 # ICRP Publ.130 p.77 Para.143 & p.75 Fig.3.6
@@ -422,12 +426,14 @@ $endif
   Oesophagus-s            St-con                 2160
   St-con                  SI-con                   20.57
   SI-con                  RC-con                    6
+  SI-conRe                RC-con                    6
   RC-con                  LC-con                    2
   LC-con                  RS-con                    2
   RS-con                  Faeces                    2
 
 # λ(SI->Blood) = fA * λ(SI->RC) / (1 - fA)
-  SI-con                  Plasma                $(fA * 6 / (1 - fA))
+  SI-con                  Plasma                $(fA    * 6 / (1 - fA   ))
+  SI-conRe                Plasma                $(fA_Re * 6 / (1 - fA_Re))
 
 # ICRP Publ.130 p.85 Para.172
   UB-con                  Urine                    12
@@ -438,7 +444,7 @@ $endif
   # > 骨格筋と赤血球で生成されたバリウムは、全身コンパートメント間の極めて迅速な移行の
   #   デフォルト値である 1000 d⁻¹ の速度で血漿に移行します。
   Cs-137/RBC              Plasma                 1000
-  Cs-137/SkeletalMuscle   Plasma                 1000
+  Cs-137/Muscle           Plasma                 1000
 
   # > Barium produced in all other soft tissue compartments transfers to
   #   plasma at the rate 200 d⁻¹ (t½=5 min), chosen to yield, at most, a moderate deficiency
@@ -479,10 +485,10 @@ $endif
   #   are two times the corresponding values given in the model for barium as a parent.
   # > 血漿から骨表面コンパートメントおよび排泄経路への移行係数は、親バリウムのモデルで示されている
   #   対応する値の 2 倍です。
-  Plasma                  T-bone-S                 19.4         # ≒ 2 * 9.72/d
-  Plasma                  C-bone-S                 15.6         # ≒ 2 * 7.78/d
+  Plasma                  T-bone-S                 19.4         # ≒ 2 *  9.72/d
+  Plasma                  C-bone-S                 15.6         # ≒ 2 *  7.78/d
   Plasma                  RC-con                   40.3         # ≒ 2 * 20.16
-  Plasma                  UB-con                    4.48        # ≒ 2 * 2.24
+  Plasma                  UB-con                    4.48        # ≒ 2 *  2.24
 
   # > and a set of compartments representing extracellular fluids of each of the soft tissues
   #   addressed in the model for cesium (Fig. 6.1) at a total rate of 184 d⁻¹.
@@ -502,7 +508,7 @@ $endif
   Plasma                  Ht-wall                   7.36        # = 263.79/d *  2.7901%     # = 184/d * 0.04  (?)
   Plasma                  Liver                    11.96        # = 263.79/d *  4.5339%     # = 184/d *  6.5% (arterial)
   Plasma                  Kidneys                  34.96        # = 263.79/d * 13.253%      # = 184/d * 19%
-  Plasma                  SkeletalMuscle           31.28        # = 263.79/d * 11.8579%     # = 184/d * 17%
+  Plasma                  Muscle                   31.28        # = 263.79/d * 11.8579%     # = 184/d * 17%
   Plasma                  St-wall                   1.84        # = 263.79/d *  0.6975%     # = 184/d *  1.0%
   Plasma                  SI-wall                  18.4         # = 263.79/d *  6.9752%     # = 184/d * 10%
   Plasma                  RC-wall                   3           # = 263.79/d *  1.1335%     # = 184/d * a (a+b+c=0.04) → 3/dに近似(?)
@@ -523,7 +529,7 @@ $endif
   Ht-wall                 Plasma                   61.4
   Liver                   Plasma                   61.4
   Kidneys                 Plasma                   61.4
-  SkeletalMuscle          Plasma                   61.4
+  Muscle                  Plasma                   61.4
   St-wall                 Plasma                   61.4
   SI-wall                 Plasma                   61.4
   RC-wall                 Plasma                   61.4
