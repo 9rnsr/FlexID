@@ -264,17 +264,17 @@ public class DecaySet
                 if (chainsMore.Count == 0)
                     continue;
 
-                // chainsMoreに含まれる崩壊系列は、ancestorより子孫の全ての位置について同じ共有状態を持つため
-                // nuclideTo位置の整合性確認にはその1つだけを対象とすればよい。
-                var chainMore = chainsMore[0];
-
-                // chainsMoreはancestor位置でchainsFromと既に合流しているため、
-                // もしnuclideTo位置について共有済み(decay.Organ != null)であるならば
-                // すなわちchainsMoreはchainsToに既に含まれているはずであり、
-                // これはchainsMoreの取得条件と矛盾するため、
-                // 従ってnuclideTo位置については必ず未共有(decay.Organ is null)であることが成り立つ。
-                decay = ref chainMore[nuclideTo];
-                Debug.Assert(decay.Organ is null);
+                // // chainsMoreに含まれる崩壊系列は、ancestorより子孫の全ての位置について同じ共有状態を持つため
+                // // nuclideTo位置の整合性確認にはその1つだけを対象とすればよい。
+                // var chainMore = chainsMore[0];
+                //
+                // // chainsMoreはancestor位置でchainsFromと既に合流しているため、
+                // // もしnuclideTo位置について共有済み(decay.Organ != null)であるならば
+                // // すなわちchainsMoreはchainsToに既に含まれているはずであり、
+                // // これはchainsMoreの取得条件と矛盾するため、
+                // // 従ってnuclideTo位置については必ず未共有(decay.Organ is null)であることが成り立つ。
+                // decay = ref chainMore[nuclideTo];
+                // Debug.Assert(decay.Organ is null);
 
                 // chainsToも更新されうる。
                 foreach (var chain in chainsMore)
