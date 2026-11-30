@@ -347,6 +347,8 @@ public class DecaySet
                             // 後者を前者にマージする。
                             decay2.Organ = organProgeny1;
 
+                            DecayCompartments.Remove(organProgeny2);
+
                             JointChains[organProgeny1].AddRange(JointChains[organProgeny2]);
                             JointChains.Remove(organProgeny2);
 
