@@ -427,14 +427,22 @@ public class DecaySet
         {
             var froms = decayChain.Compartments.Select(o => o.Organ).OfType<Organ>().ToList();
 
+            // fromsの中で、崩壊系列の中で最も祖先の位置にあるコンパートメントを取得する。
+            Organ GetOrigin() => froms.First(o =>
+            {
+                var ancestors = GetAncestors(o.Nuclide);
+                return !froms.Any(x => ancestors.Contains(x.Nuclide));
+            });
+
             // デバッグ用
-            var decayCompartmentName = $"<decay_from_{froms[0].Nuclide.Name}/{froms[0].Name}>";
+            var decayOrigin = GetOrigin();
+            var decayCompartmentName = $"<decay_from_{decayOrigin.Nuclide.Name}/{decayOrigin.Name}>";
 
             // 崩壊系列を構成するコンパートメント間の壊変経路を追加定義する。
             // 壊変経路は一本道ではなく、親核種から始まる有効非巡回グラフ(DAG)を構成する点に注意。
             while (froms.Count != 0)
             {
-                var organFrom = froms[0];
+                var organFrom = GetOrigin();
 
                 foreach (var (daughter, fraction) in organFrom.Nuclide.Branches)
                 {
@@ -471,7 +479,7 @@ public class DecaySet
                     }
                 }
 
-                froms.RemoveAt(0);
+                froms.Remove(organFrom);
             }
         }
 

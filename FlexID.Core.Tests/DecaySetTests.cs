@@ -2655,6 +2655,71 @@ public class DecaySetTests
     [TestClass]
     public class NuclideDefineOrderTests : StraightDecayChainWithAbnormalOrder
     {
+        /// <summary>
+        /// DecaySet.DefineDecayTransfersにおいて、DecayChain内の壊変経路を
+        /// 親から子孫へ辿りつつ不足しているDecayCompartmentを生成する際に
+        /// 親のSourceRegionを子孫に継承することを確認する。
+        /// </summary>
+        [TestMethod]
+        public void SourceRegionInheritanceTest()
+        {
+            const string sourceRegion = "Oralcavity";
 
+            C11.SourceRegion = sourceRegion;
+            C41.SourceRegion = sourceRegion;
+            N1.OtherSourceRegions = [];
+            N2.OtherSourceRegions = [];
+            N3.OtherSourceRegions = [];
+            N4.OtherSourceRegions = [];
+
+            decaySet.AddDecayPath(L1, C11, C31, 123m);
+            decaySet.AddDecayPath(L2, C11, C41, 123m);
+            {
+                errors.GetErrorLines().ShouldBe([]);
+
+                decaySet.DecayChains.Count.ShouldBe(1);
+                var chain1 = decaySet.DecayChains[0];
+
+                var d31 = decaySet.DecayCompartments[0];
+                var d41 = decaySet.DecayCompartments[1];
+
+                chain1[N1].ShouldBe((L1, C11));
+                chain1[N2].ShouldBe(default);
+                chain1[N3].ShouldBe((L1, d31));
+                chain1[N4].ShouldBe((L2, d41));
+
+                decaySet.JointChains[C11].ShouldBe([chain1]);
+                decaySet.JointChains[d31].ShouldBe([chain1]);
+                decaySet.JointChains[d41].ShouldBe([chain1]);
+            }
+
+            List<Organ> compartments = [C11, C41];
+            decaySet.DefineDecayTransfers(compartments);
+            compartments.Count.ShouldBe(5);
+
+            {
+                decaySet.DecayChains.Count.ShouldBe(1);
+                var chain1 = decaySet.DecayChains[0];
+
+                var d31 = decaySet.DecayCompartments[0];
+                var d41 = decaySet.DecayCompartments[1];
+                var d21 = decaySet.DecayCompartments[2];
+
+                chain1[N1].ShouldBe((L1, C11));
+                chain1[N2].ShouldBe((default, d21));
+                chain1[N3].ShouldBe((L1, d31));
+                chain1[N4].ShouldBe((L2, d41));
+
+                C11.SourceRegion.ShouldBe(sourceRegion);
+                d21.SourceRegion.ShouldBe(sourceRegion);
+                d31.SourceRegion.ShouldBe(sourceRegion);
+                d41.SourceRegion.ShouldBe(sourceRegion);
+
+                var decayOrigin = C11;
+                var decayCompartmentName = $"<decay_from_{decayOrigin.ToString()}>";
+                d21.Name.ShouldBe(decayCompartmentName);
+                d31.Name.ShouldBe(decayCompartmentName);
+            }
+        }
     }
 }
