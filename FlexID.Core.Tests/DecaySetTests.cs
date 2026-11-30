@@ -2594,4 +2594,67 @@ public class DecaySetTests
             GetInflows(organs[9]).ShouldBe(["Te-129m/Blood", "Te-129/<decay_from_Te-129m/Blood>"]);
         }
     }
+
+    /// <summary>
+    /// N1 --> N2 --> N3 --> N4 --> (stable)
+    /// 但し、インプットの[nuclide]セクションにおける定義順は
+    /// N3  N4  N1  N2 相当。
+    /// </summary>
+    public class StraightDecayChainWithAbnormalOrder
+    {
+        protected static Location L1 = new Location { LineNum = 1 };
+        protected static Location L2 = new Location { LineNum = 2 };
+        protected static Location L3 = new Location { LineNum = 3 };
+        protected static Location L4 = new Location { LineNum = 4 };
+        protected static Location L5 = new Location { LineNum = 5 };
+        protected static Location L6 = new Location { LineNum = 6 };
+        protected static Location L7 = new Location { LineNum = 7 };
+
+        protected readonly NuclideData N1; protected readonly Organ C11, C12, C13, C14;
+        protected readonly NuclideData N2; protected readonly Organ C21, C22;
+        protected readonly NuclideData N3; protected readonly Organ C31, C32;
+        protected readonly NuclideData N4; protected readonly Organ C41;
+
+        protected readonly DecaySet decaySet;
+        protected readonly InputErrors errors = new();
+
+        public StraightDecayChainWithAbnormalOrder()
+        {
+            N1 = new NuclideData { Index = 2, Name = "N1", };
+            N2 = new NuclideData { Index = 3, Name = "N2", IsProgeny = true, };
+            N3 = new NuclideData { Index = 0, Name = "N3", IsProgeny = true, };
+            N4 = new NuclideData { Index = 1, Name = "N4", IsProgeny = true, };
+            N1.Branches = [(Daughter: N2, Fraction: 1.0)];
+            N2.Branches = [(Daughter: N3, Fraction: 1.0)];
+            N3.Branches = [(Daughter: N4, Fraction: 1.0)];
+            N4.Branches = [];
+
+            C11 = new Organ { Nuclide = N1, Name = "C11", Func = OrganFunc.acc, };
+            C12 = new Organ { Nuclide = N1, Name = "C12", Func = OrganFunc.acc, };
+            C13 = new Organ { Nuclide = N1, Name = "C13", Func = OrganFunc.acc, };
+            C14 = new Organ { Nuclide = N1, Name = "C14", Func = OrganFunc.acc, };
+            C21 = new Organ { Nuclide = N2, Name = "C21", Func = OrganFunc.acc, };
+            C22 = new Organ { Nuclide = N2, Name = "C22", Func = OrganFunc.acc, };
+            C31 = new Organ { Nuclide = N3, Name = "C31", Func = OrganFunc.acc, };
+            C32 = new Organ { Nuclide = N3, Name = "C32", Func = OrganFunc.acc, };
+            C41 = new Organ { Nuclide = N4, Name = "C41", Func = OrganFunc.acc, };
+            C11.ToString().ShouldBe("N1/C11");
+            C12.ToString().ShouldBe("N1/C12");
+            C13.ToString().ShouldBe("N1/C13");
+            C14.ToString().ShouldBe("N1/C14");
+            C21.ToString().ShouldBe("N2/C21");
+            C22.ToString().ShouldBe("N2/C22");
+            C31.ToString().ShouldBe("N3/C31");
+            C32.ToString().ShouldBe("N3/C32");
+            C41.ToString().ShouldBe("N4/C41");
+
+            decaySet = new DecaySet([N3, N4, N1, N2], errors);
+        }
+    }
+
+    [TestClass]
+    public class NuclideDefineOrderTests : StraightDecayChainWithAbnormalOrder
+    {
+
+    }
 }
