@@ -2722,4 +2722,72 @@ public class DecaySetTests
             }
         }
     }
+
+    [TestClass]
+    public class DefineDecayTransfersTests : StraightDecayChain
+    {
+        /// <summary>
+        ///      N1         N2      N3    N4
+        /// [L1] C11 -----> C21
+        /// [L2] C12 -----> C21
+        /// [L3]            C21 --------> C41
+        /// =================================
+        ///      C11 ---+-> C21 --------> C41
+        ///            /
+        ///      C12 -+
+        /// </summary>
+        [TestMethod]
+        public void 合流した壊変経路上の壊変コンパートメント()
+        {
+            decaySet.AddDecayPath(L1, C11, C21, null);
+            decaySet.AddDecayPath(L2, C12, C21, null);
+            decaySet.AddDecayPath(L3, C21, C41, null);
+            {
+                errors.GetErrorLines().ShouldBe([]);
+
+                decaySet.DecayChains.Count.ShouldBe(2);
+                var chain1 = decaySet.DecayChains[0];
+                var chain2 = decaySet.DecayChains[1];
+
+                chain1[N1].ShouldBe((L1, C11));
+                chain1[N2].ShouldBe((L1, C21));
+                chain1[N3].ShouldBe(default);
+                chain1[N4].ShouldBe((L3, C41));
+
+                chain2[N1].ShouldBe((L2, C12));
+                chain2[N2].ShouldBe((L2, C21));
+                chain1[N3].ShouldBe(default);
+                chain2[N4].ShouldBe((L3, C41));
+
+                decaySet.JointChains[C11].ShouldBe([chain1]);
+                decaySet.JointChains[C12].ShouldBe([chain2]);
+                decaySet.JointChains[C21].ShouldBe([chain1, chain2], ignoreOrder: true);
+                decaySet.JointChains[C41].ShouldBe([chain1, chain2], ignoreOrder: true);
+            }
+
+            List<Organ> compartments = [C11, C12, C21, C41];
+            decaySet.DefineDecayTransfers(compartments);
+
+            // C21以降は2つの崩壊系列がマージされているので、
+            // それらのN3位置を埋めるDecayCompartmentは同一となる必要がある。
+            decaySet.DecayCompartments.Count.ShouldBe(1);
+            var decayC = decaySet.DecayCompartments[0];
+
+            {
+                decaySet.DecayChains.Count.ShouldBe(2);
+                var chain1 = decaySet.DecayChains[0];
+                var chain2 = decaySet.DecayChains[1];
+
+                chain1[N1].ShouldBe((L1, C11));
+                chain1[N2].ShouldBe((L1, C21));
+                chain1[N3].ShouldBe((default, decayC));
+                chain1[N4].ShouldBe((L3, C41));
+
+                chain2[N1].ShouldBe((L2, C12));
+                chain2[N2].ShouldBe((L2, C21));
+                chain1[N3].ShouldBe((default, decayC));
+                chain2[N4].ShouldBe((L3, C41));
+            }
+        }
+    }
 }

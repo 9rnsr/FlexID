@@ -445,6 +445,7 @@ public class DecaySet
             while (froms.Count != 0)
             {
                 var organFrom = GetOrigin();
+                var chainsFrom = JointChains[organFrom];
 
                 foreach (var (daughter, fraction) in organFrom.Nuclide.Branches)
                 {
@@ -456,6 +457,11 @@ public class DecaySet
                         organTo = CreateDecayCompartment(daughter, organFrom.Func);
                         decayTo.Organ = organTo;
                         froms.Add(organTo);
+
+                        // organTo位置を共有する崩壊系列の集合を更新する。
+                        foreach (var chain in chainsFrom)
+                            chain[organTo.Nuclide] = (new Location(), organTo);
+                        JointChains.Add(organTo, chainsFrom);
                     }
                     else if (organTo.Inflows.Any(inflow => inflow.Organ == organFrom))
                     {
