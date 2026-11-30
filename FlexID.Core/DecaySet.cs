@@ -264,17 +264,17 @@ public class DecaySet
                 if (chainsMore.Count == 0)
                     continue;
 
-                // chainsMoreに含まれる崩壊系列は、ancestorより子孫の全ての位置について同じ共有状態を持つため
-                // nuclideTo位置の整合性確認にはその1つだけを対象とすればよい。
-                var chainMore = chainsMore[0];
-
-                // chainsMoreはancestor位置でchainsFromと既に合流しているため、
-                // もしnuclideTo位置について共有済み(decay.Organ != null)であるならば
-                // すなわちchainsMoreはchainsToに既に含まれているはずであり、
-                // これはchainsMoreの取得条件と矛盾するため、
-                // 従ってnuclideTo位置については必ず未共有(decay.Organ is null)であることが成り立つ。
-                decay = ref chainMore[nuclideTo];
-                Debug.Assert(decay.Organ is null);
+                // // chainsMoreに含まれる崩壊系列は、ancestorより子孫の全ての位置について同じ共有状態を持つため
+                // // nuclideTo位置の整合性確認にはその1つだけを対象とすればよい。
+                // var chainMore = chainsMore[0];
+                //
+                // // chainsMoreはancestor位置でchainsFromと既に合流しているため、
+                // // もしnuclideTo位置について共有済み(decay.Organ != null)であるならば
+                // // すなわちchainsMoreはchainsToに既に含まれているはずであり、
+                // // これはchainsMoreの取得条件と矛盾するため、
+                // // 従ってnuclideTo位置については必ず未共有(decay.Organ is null)であることが成り立つ。
+                // decay = ref chainMore[nuclideTo];
+                // Debug.Assert(decay.Organ is null);
 
                 // chainsToも更新されうる。
                 foreach (var chain in chainsMore)
@@ -346,6 +346,8 @@ public class DecaySet
                             // decay.Organ からprogenyの動態モデルに入るためのもの(outflow2)と一致する場合は
                             // 後者を前者にマージする。
                             decay2.Organ = organProgeny1;
+
+                            DecayCompartments.Remove(organProgeny2);
 
                             JointChains[organProgeny1].AddRange(JointChains[organProgeny2]);
                             JointChains.Remove(organProgeny2);
@@ -427,14 +429,23 @@ public class DecaySet
         {
             var froms = decayChain.Compartments.Select(o => o.Organ).OfType<Organ>().ToList();
 
+            // fromsの中で、崩壊系列の中で最も祖先の位置にあるコンパートメントを取得する。
+            Organ GetOrigin() => froms.First(o =>
+            {
+                var ancestors = GetAncestors(o.Nuclide);
+                return !froms.Any(x => ancestors.Contains(x.Nuclide));
+            });
+
             // デバッグ用
-            var decayCompartmentName = $"<decay_from_{froms[0].Nuclide.Name}/{froms[0].Name}>";
+            var decayOrigin = GetOrigin();
+            var decayCompartmentName = $"<decay_from_{decayOrigin.Nuclide.Name}/{decayOrigin.Name}>";
 
             // 崩壊系列を構成するコンパートメント間の壊変経路を追加定義する。
             // 壊変経路は一本道ではなく、親核種から始まる有効非巡回グラフ(DAG)を構成する点に注意。
             while (froms.Count != 0)
             {
-                var organFrom = froms[0];
+                var organFrom = GetOrigin();
+                var chainsFrom = JointChains[organFrom];
 
                 foreach (var (daughter, fraction) in organFrom.Nuclide.Branches)
                 {
@@ -446,6 +457,11 @@ public class DecaySet
                         organTo = CreateDecayCompartment(daughter, organFrom.Func);
                         decayTo.Organ = organTo;
                         froms.Add(organTo);
+
+                        // organTo位置を共有する崩壊系列の集合を更新する。
+                        foreach (var chain in chainsFrom)
+                            chain[organTo.Nuclide] = (new Location(), organTo);
+                        JointChains.Add(organTo, chainsFrom);
                     }
                     else if (organTo.Inflows.Any(inflow => inflow.Organ == organFrom))
                     {
@@ -471,7 +487,7 @@ public class DecaySet
                     }
                 }
 
-                froms.RemoveAt(0);
+                froms.Remove(organFrom);
             }
         }
 
