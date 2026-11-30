@@ -1,7 +1,7 @@
 [title]
-Hf-178 Inhalation, Aerosols Type F
+Hf-178m Inhalation, Aerosols Type F
 
 [nuclide]
-  Hf-178
+  Hf-178m
 
 [include:../common_72-Hf_inh_Aerosols-TypeF.inc]
