@@ -1,0 +1,7 @@
+[title]
+Ru-103 Ingestion
+
+[nuclide]
+  Ru-103  Rh-103m
+
+[include:../common_44-Ru_ing.inc]

@@ -1,0 +1,7 @@
+[title]
+Ru-95 Inhalation, Gas or Vapor Type F, Unspecified
+
+[nuclide]
+  Ru-95  Tc-95m  Tc-95
+
+[include:../common_44-Ru_inh_GasVapor-TypeF.inc]

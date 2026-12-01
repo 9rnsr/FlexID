@@ -1,0 +1,7 @@
+[title]
+Ru-105 Injection
+
+[nuclide]
+  Ru-105  Rh-105
+
+[include:../common_44-Ru_inj.inc]
