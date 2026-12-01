@@ -1,0 +1,7 @@
+[title]
+Ba-141 Injection
+
+[nuclide]
+  Ba-141  La-141  Ce-141
+
+[include:../common_56-Ba_inj.inc]

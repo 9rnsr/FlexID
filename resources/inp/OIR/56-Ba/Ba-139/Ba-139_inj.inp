@@ -1,0 +1,7 @@
+[title]
+Ba-139 Injection
+
+[nuclide]
+  Ba-139
+
+[include:../common_56-Ba_inj.inc]

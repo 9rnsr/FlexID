@@ -1,0 +1,7 @@
+[title]
+Ba-126 Inhalation, Aerosols Type M
+
+[nuclide]
+  Ba-126  Cs-126
+
+[include:../common_56-Ba_inh_Aerosols-TypeM.inc]

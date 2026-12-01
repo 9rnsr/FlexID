@@ -1,0 +1,7 @@
+[title]
+Ba-124 Ingestion, Insoluble
+
+[nuclide]
+  Ba-124  Cs-124
+
+[include:../common_56-Ba_ing_Insoluble.inc]

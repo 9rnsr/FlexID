@@ -1,0 +1,7 @@
+[title]
+Ba-142 Ingestion, Soluble
+
+[nuclide]
+  Ba-142  La-142
+
+[include:../common_56-Ba_ing_Soluble.inc]
