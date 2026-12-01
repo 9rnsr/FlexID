@@ -1,0 +1,7 @@
+[title]
+Po-207 Injection
+
+[nuclide]
+  Po-207  Bi-207  Pb-203
+
+[include:../common_84-Po_inj.inc]

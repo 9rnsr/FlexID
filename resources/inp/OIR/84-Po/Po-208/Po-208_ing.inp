@@ -1,0 +1,7 @@
+[title]
+Po-208 Ingestion
+
+[nuclide]
+  Po-208  Bi-208
+
+[include:../common_84-Po_ing.inc]

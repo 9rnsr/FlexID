@@ -1,0 +1,7 @@
+[title]
+Po-203 Inhalation, Aerosols Type F
+
+[nuclide]
+  Po-203  Bi-203  Pb-203  Pb-199  Tl-199
+
+[include:../common_84-Po_inh_Aerosols-TypeF.inc]
