@@ -1,0 +1,7 @@
+[title]
+Ir-195m Inhalation, Aerosols Type F
+
+[nuclide]
+  Ir-195m  Pt-195m  Ir-195
+
+[include:../common_77-Ir_inh_Aerosols-TypeF.inc]

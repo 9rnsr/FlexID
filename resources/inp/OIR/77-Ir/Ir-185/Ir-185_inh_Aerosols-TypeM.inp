@@ -1,0 +1,7 @@
+[title]
+Ir-185 Inhalation, Aerosols Type M
+
+[nuclide]
+  Ir-185  Os-185
+
+[include:../common_77-Ir_inh_Aerosols-TypeM.inc]

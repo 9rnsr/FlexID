@@ -1,0 +1,7 @@
+[title]
+Ir-183 Injection
+
+[nuclide]
+  Ir-183  Os-183m  Os-183  Re-183
+
+[include:../common_77-Ir_inj.inc]
