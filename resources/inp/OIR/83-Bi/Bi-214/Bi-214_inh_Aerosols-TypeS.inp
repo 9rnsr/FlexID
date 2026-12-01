@@ -1,0 +1,7 @@
+[title]
+Bi-214 Inhalation, Aerosols Type S
+
+[nuclide]
+  Bi-214  Po-214  Tl-210  Pb-210  Bi-210  Po-210  Tl-206
+
+[include:../common_83-Bi_inh_Aerosols-TypeS.inc]

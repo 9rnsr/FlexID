@@ -1,0 +1,7 @@
+[title]
+Bi-206 Ingestion
+
+[nuclide]
+  Bi-206
+
+[include:../common_83-Bi_ing.inc]

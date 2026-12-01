@@ -1,0 +1,7 @@
+[title]
+Bi-207 Inhalation, Aerosols Type F
+
+[nuclide]
+  Bi-207
+
+[include:../common_83-Bi_inh_Aerosols-TypeF.inc]

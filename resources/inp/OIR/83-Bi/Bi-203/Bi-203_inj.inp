@@ -1,0 +1,7 @@
+[title]
+Bi-203 Injection
+
+[nuclide]
+  Bi-203  Pb-203
+
+[include:../common_83-Bi_inj.inc]

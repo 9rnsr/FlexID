@@ -1,0 +1,7 @@
+[title]
+Bi-210m Injection
+
+[nuclide]
+  Bi-210m  Tl-206
+
+[include:../common_83-Bi_inj.inc]
