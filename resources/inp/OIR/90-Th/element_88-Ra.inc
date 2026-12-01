@@ -28,7 +28,7 @@
 # > 骨梁骨または皮質骨体積で生成されるラジウム）は、非交換性骨で生成されると仮定されます。
 
 # ICRP Publ.137 p.334 Para.716 / ラジウム子孫元素としてのラジウム
-# > (716) Themodel for radium produced by serial decay of members of a radium chain is
+# > (716) Them odel for radium produced by serial decay of members of a radium chain is
 # > a modification of the model for radium as a parent radionuclide. ...
 # > (716) ラジウム系列の構成核種の逐次崩壊によって生成されるラジウムのモデルは、
 # > 親放射性核種としてのラジウムのモデルを修正したものです。 ...
