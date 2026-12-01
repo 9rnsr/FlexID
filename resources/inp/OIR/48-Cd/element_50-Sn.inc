@@ -89,8 +89,8 @@
   {Cd}/C-bone-V           C-bone-V                  ---
   {Cd}/T-bone-V           T-bone-V                  ---
 
-  {In}/Marrow1            Blood                     0.139
-  {In}/Marrow2            Blood                     0.139
+  {In}/BoneMarrow1        Blood                     0.139
+  {In}/BoneMarrow2        Blood                     0.139
   {Cd}/Liver              Blood                     0.139
   {In}/Liver1             Blood                     0.139
   {In}/Liver2             Blood                     0.139

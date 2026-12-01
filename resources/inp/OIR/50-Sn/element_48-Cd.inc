@@ -88,16 +88,16 @@
 
   {Sn}/Blood              Plasma                    ---
   {In}/Plasma             Plasma                    ---
-  {In}/RBC                Plasma                 1000
   {In}/Transferrin        Plasma                 1000
+  {In}/RBC                Plasma                 1000
 
   {Sn}/C-bone-S           C-bone-S                  ---
   {Sn}/T-bone-S           T-bone-S                  ---
   {Sn}/C-bone-V           C-bone-V                  ---
   {Sn}/T-bone-V           T-bone-V                  ---
 
-  {In}/Marrow1            Plasma                    0.5
-  {In}/Marrow2            Plasma                    0.5
+  {In}/BoneMarrow1        Plasma                    0.5
+  {In}/BoneMarrow2        Plasma                    0.5
   {Sn,In}/Liver1          Plasma                    0.5
   {Sn,In}/Liver2          Plasma                    0.5
   {Sn}/Kidneys1           Plasma                    0.5

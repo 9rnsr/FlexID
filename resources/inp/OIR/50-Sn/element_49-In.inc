@@ -3,10 +3,10 @@
 # Func| Compartment         | Source Region
 #-----+---------------------+---------------
   acc   Plasma                Blood
-  acc   RBC                   Blood
   acc   Transferrin           Blood
-  acc   Marrow1               R-marrow
-  acc   Marrow2               R-marrow
+  acc   RBC                   Blood
+  acc   BoneMarrow1           R-marrow
+  acc   BoneMarrow2           R-marrow
   acc   Liver1                Liver
   acc   Liver2                Liver
   acc   Kidneys               Kidneys
@@ -25,13 +25,13 @@
   Plasma                  Transferrin              83
   Plasma                  RBC                       0.415
   RBC                     Plasma                    0.0554
-  Transferrin             Marrow1                   0.316
+  Transferrin             BoneMarrow1               0.316
   Transferrin             Liver1                    0.253
 # Transferrin             ST0                       0.427       # fix
   Transferrin             ST1                       0.586
-  Marrow1                 Transferrin               1.10
-  Marrow1                 Marrow2                   0.475
-  Marrow2                 Marrow1                   0.00831
+  BoneMarrow1             Transferrin               1.10
+  BoneMarrow1             BoneMarrow2               0.475
+  BoneMarrow2             BoneMarrow1               0.00831
   Liver1                  Transferrin               0.475
   Liver1                  SI-conRe                  0.110
   Liver1                  Liver2                    0.554
@@ -83,16 +83,16 @@
 
   {Sn}/Blood              Plasma                 1000
   {In}/Plasma             Plasma                    ---
-  {In}/RBC                RBC                       ---
   {In}/Transferrin        Transferrin               ---
+  {In}/RBC                RBC                       ---
 
   {Sn}/C-bone-S           Plasma                    2.37
   {Sn}/T-bone-S           Plasma                    2.37
   {Sn}/C-bone-V           Plasma                $( 3% / 365)
   {Sn}/T-bone-V           Plasma                $(18% / 365)
 
-  {In}/Marrow1            Marrow1                   ---
-  {In}/Marrow2            Marrow2                   ---
+  {In}/BoneMarrow1        BoneMarrow1               ---
+  {In}/BoneMarrow2        BoneMarrow2               ---
   {Sn,In}/Liver1          Liver1                    ---
   {Sn,In}/Liver2          Liver2                    ---
   {Sn}/Kidneys1           Plasma                    2.37

@@ -1,0 +1,7 @@
+[title]
+In-119m Inhalation, Aerosols Type M
+
+[nuclide]
+  In-119m  In-119  Sn-119m
+
+[include:../common_49-In_inh_Aerosols-TypeM.inc]
