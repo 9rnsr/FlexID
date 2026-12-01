@@ -1,0 +1,7 @@
+[title]
+In-112 Ingestion
+
+[nuclide]
+  In-112
+
+[include:../common_49-In_ing.inc]

@@ -2,6 +2,6 @@
 In-111 Inhalation, Aerosols Type M
 
 [nuclide]
-  In-111
+  In-111  Cd-111m
 
 [include:../common_49-In_inh_Aerosols-TypeM.inc]

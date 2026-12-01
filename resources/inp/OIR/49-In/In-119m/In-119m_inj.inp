@@ -1,0 +1,7 @@
+[title]
+In-119m Injection
+
+[nuclide]
+  In-119m  In-119  Sn-119m
+
+[include:../common_49-In_inj.inc]

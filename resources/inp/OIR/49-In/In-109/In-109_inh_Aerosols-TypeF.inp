@@ -1,0 +1,7 @@
+[title]
+In-109 Inhalation, Aerosols Type F
+
+[nuclide]
+  In-109  Cd-109
+
+[include:../common_49-In_inh_Aerosols-TypeF.inc]
