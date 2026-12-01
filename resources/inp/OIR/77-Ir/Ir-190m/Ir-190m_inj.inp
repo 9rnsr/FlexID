@@ -1,0 +1,7 @@
+[title]
+Ir-190m Injection
+
+[nuclide]
+  Ir-190m  Ir-190
+
+[include:../common_77-Ir_inj.inc]

@@ -1,0 +1,7 @@
+[title]
+Ir-185 Ingestion
+
+[nuclide]
+  Ir-185  Os-185
+
+[include:../common_77-Ir_ing.inc]
