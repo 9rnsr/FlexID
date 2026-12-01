@@ -3,10 +3,10 @@
 # Func| Compartment         | Source Region
 #-----+---------------------+---------------
   acc   Plasma                Blood
-  acc   RBC                   Blood
   acc   Transferrin           Blood
-  acc   Marrow1               R-marrow
-  acc   Marrow2               R-marrow
+  acc   RBC                   Blood
+  acc   BoneMarrow1           R-marrow
+  acc   BoneMarrow2           R-marrow
   acc   Liver1                Liver
   acc   Liver2                Liver
   acc   Kidneys               Kidneys
@@ -25,13 +25,13 @@
   Plasma                  Transferrin              83
   Plasma                  RBC                       0.415
   RBC                     Plasma                    0.0554
-  Transferrin             Marrow1                   0.316
+  Transferrin             BoneMarrow1               0.316
   Transferrin             Liver1                    0.253
 # Transferrin             ST0                       0.427       # fix
   Transferrin             ST1                       0.586
-  Marrow1                 Transferrin               1.10
-  Marrow1                 Marrow2                   0.475
-  Marrow2                 Marrow1                   0.00831
+  BoneMarrow1             Transferrin               1.10
+  BoneMarrow1             BoneMarrow2               0.475
+  BoneMarrow2             BoneMarrow1               0.00831
   Liver1                  Transferrin               0.475
   Liver1                  SI-conRe                  0.110
   Liver1                  Liver2                    0.554
@@ -91,8 +91,8 @@
   {Cd}/ST0                Plasma                    2.37
   {Cd}/ST1                Plasma                    2.37
 
+  Transferrin             Pancreas                  0.001       # 50-Sn子孫としての49-Inと同様
+  Transferrin             Muscle                    0.2         # 50-Sn子孫としての49-Inと同様
   Pancreas                Plasma                    2.37
   Muscle                  Plasma                    2.37
-  Transferrin             Pancreas                  0.001       # 
-  Transferrin             Muscle                    0.2         # 
   Transferrin             ST0                       0.226       # 質問書より
