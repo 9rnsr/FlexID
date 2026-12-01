@@ -1,0 +1,7 @@
+[title]
+Ba-133m Injection
+
+[nuclide]
+  Ba-133m  Ba-133
+
+[include:../common_56-Ba_inj.inc]

@@ -1,0 +1,7 @@
+[title]
+Bi-201 Inhalation, Aerosols Type F
+
+[nuclide]
+  Bi-201  Pb-201m  Pb-201  Tl-201
+
+[include:../common_83-Bi_inh_Aerosols-TypeF.inc]

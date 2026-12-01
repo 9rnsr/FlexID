@@ -1,0 +1,7 @@
+[title]
+In-117 Inhalation, Aerosols Type S
+
+[nuclide]
+  In-117  Sn-117m
+
+[include:../common_49-In_inh_Aerosols-TypeS.inc]

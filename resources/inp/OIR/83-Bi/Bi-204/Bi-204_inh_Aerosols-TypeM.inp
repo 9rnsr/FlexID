@@ -1,0 +1,7 @@
+[title]
+Bi-204 Inhalation, Aerosols Type M
+
+[nuclide]
+  Bi-204  Pb-204m
+
+[include:../common_83-Bi_inh_Aerosols-TypeM.inc]

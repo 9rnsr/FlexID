@@ -1,0 +1,7 @@
+[title]
+Bi-208 Inhalation, Aerosols Type S
+
+[nuclide]
+  Bi-208
+
+[include:../common_83-Bi_inh_Aerosols-TypeS.inc]

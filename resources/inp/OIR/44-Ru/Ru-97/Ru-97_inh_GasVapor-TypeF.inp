@@ -1,0 +1,7 @@
+[title]
+Ru-97 Inhalation, Gas or Vapor Type F, Unspecified
+
+[nuclide]
+  Ru-97  Tc-97m  Tc-97
+
+[include:../common_44-Ru_inh_GasVapor-TypeF.inc]

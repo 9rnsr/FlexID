@@ -1,0 +1,7 @@
+[title]
+Po-209 Inhalation, Aerosols Type F
+
+[nuclide]
+  Po-209  Pb-205
+
+[include:../common_84-Po_inh_Aerosols-TypeF.inc]

@@ -1,0 +1,7 @@
+[title]
+In-115m Inhalation, Aerosols Type M
+
+[nuclide]
+  In-115m
+
+[include:../common_49-In_inh_Aerosols-TypeM.inc]

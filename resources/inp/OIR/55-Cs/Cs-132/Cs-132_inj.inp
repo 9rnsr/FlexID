@@ -1,0 +1,7 @@
+[title]
+Cs-132 Injection
+
+[nuclide]
+  Cs-132
+
+[include:../common_55-Cs_inj.inc]

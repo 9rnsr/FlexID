@@ -1,0 +1,7 @@
+[title]
+Ba-129m Inhalation, Aerosols Type M
+
+[nuclide]
+  Ba-129m  Cs-129
+
+[include:../common_56-Ba_inh_Aerosols-TypeM.inc]

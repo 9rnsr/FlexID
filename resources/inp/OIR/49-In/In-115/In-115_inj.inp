@@ -1,0 +1,7 @@
+[title]
+In-115 Injection
+
+[nuclide]
+  In-115
+
+[include:../common_49-In_inj.inc]

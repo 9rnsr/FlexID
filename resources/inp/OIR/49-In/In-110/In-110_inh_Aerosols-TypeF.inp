@@ -1,0 +1,7 @@
+[title]
+In-110 Inhalation, Aerosols Type F
+
+[nuclide]
+  In-110
+
+[include:../common_49-In_inh_Aerosols-TypeF.inc]

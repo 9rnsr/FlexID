@@ -1,0 +1,7 @@
+[title]
+Ba-129 Inhalation, Aerosols Type F
+
+[nuclide]
+  Ba-129  Cs-129
+
+[include:../common_56-Ba_inh_Aerosols-TypeF.inc]

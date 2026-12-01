@@ -1,0 +1,7 @@
+[title]
+Ru-95 Inhalation, Aerosols Type M
+
+[nuclide]
+  Ru-95  Tc-95m  Tc-95
+
+[include:../common_44-Ru_inh_Aerosols-TypeM.inc]

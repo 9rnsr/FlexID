@@ -1,0 +1,7 @@
+[title]
+Ru-103 Inhalation, Gas or Vapor Type F, Unspecified
+
+[nuclide]
+  Ru-103  Rh-103m
+
+[include:../common_44-Ru_inh_GasVapor-TypeF.inc]

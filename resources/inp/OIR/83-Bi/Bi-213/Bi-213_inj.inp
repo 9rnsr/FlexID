@@ -1,0 +1,7 @@
+[title]
+Bi-213 Injection
+
+[nuclide]
+  Bi-213  Po-213  Tl-209  Pb-209
+
+[include:../common_83-Bi_inj.inc]

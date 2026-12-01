@@ -1,0 +1,7 @@
+[title]
+Ba-135m Inhalation, Aerosols Type S
+
+[nuclide]
+  Ba-135m
+
+[include:../common_56-Ba_inh_Aerosols-TypeS.inc]

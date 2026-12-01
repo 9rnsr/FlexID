@@ -1,0 +1,7 @@
+[title]
+Ba-131 Ingestion, Soluble
+
+[nuclide]
+  Ba-131  Cs-131
+
+[include:../common_56-Ba_ing_Soluble.inc]
