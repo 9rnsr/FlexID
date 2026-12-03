@@ -1,0 +1,7 @@
+[title]
+Fr-212 Inhalation, Aerosols Type M
+
+[nuclide]
+  Fr-212  Rn-212  At-208  Po-208  Bi-208  Bi-204  Pb-204m
+
+[include:../common_87-Fr_inh_Aerosols-TypeM.inc]

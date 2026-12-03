@@ -1,0 +1,7 @@
+[title]
+Ir-193m Ingestion
+
+[nuclide]
+  Ir-193m
+
+[include:../common_77-Ir_ing.inc]

@@ -1,0 +1,7 @@
+[title]
+At-207 Inhalation, Aerosols Type M
+
+[nuclide]
+  At-207  Po-207  Bi-207  Bi-203  Pb-203
+
+[include:../common_85-At_inh_Aerosols-TypeM.inc]
