@@ -1,0 +1,7 @@
+[title]
+At-211 Inhalation, Aerosols Type F
+
+[nuclide]
+  At-211  Po-211  Bi-207
+
+[include:../common_85-At_inh_Aerosols-TypeF.inc]

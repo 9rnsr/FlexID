@@ -1,0 +1,7 @@
+[title]
+At-206 Injection
+
+[nuclide]
+  At-206  Po-206  Bi-206  Bi-202  Pb-202  Tl-202
+
+[include:../common_85-At_inj.inc]

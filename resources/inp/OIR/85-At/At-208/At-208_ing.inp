@@ -1,0 +1,7 @@
+[title]
+At-208 Ingestion
+
+[nuclide]
+  At-208  Po-208  Bi-208  Bi-204  Pb-204m
+
+[include:../common_85-At_ing.inc]
