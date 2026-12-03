@@ -1,0 +1,7 @@
+[title]
+At-208 Inhalation, Aerosols Type F
+
+[nuclide]
+  At-208  Po-208  Bi-208  Bi-204  Pb-204m
+
+[include:../common_85-At_inh_Aerosols-TypeF.inc]
