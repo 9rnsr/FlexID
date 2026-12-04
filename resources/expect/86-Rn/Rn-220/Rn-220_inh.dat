@@ -1,0 +1,17 @@
+Radionuclide	Rn-220
+Route of Intake	Inhalation
+Material	Gas, Undefined, fA=0.0
+AMTD/AMAD, µm	-
+
+Content in an Organ or Excreta Sample per Intake (Reference Bioassay Functions m(t)), Bq per Bq
+Time, days	Whole Body	Alimentary Tract*	Lungs*	Thyroid*	Liver*
+0.041667	-	-	-	-	-
+0.083333	-	-	-	-	-
+0.125	-	-	-	-	-
+0.25	-	-	-	-	-
+0.375	-	-	-	-	-
+0.5	-	-	-	-	-
+0.625	-	-	-	-	-
+0.75	-	-	-	-	-	-
+0.875	-	-	-	-	-	-
+1	-	-	-	-	-	-

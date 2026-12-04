@@ -1,0 +1,8 @@
+[title]
+Rn-220 Inhalation
+
+[nuclide]
+  Rn-220  Po-216  Pb-212  Bi-212  Po-212  Tl-208
+
+
+[include:../common_86-Rn_inh.inc]
