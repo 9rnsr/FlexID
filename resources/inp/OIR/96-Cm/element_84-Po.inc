@@ -145,11 +145,11 @@ $if progeny
 # > 移動するものと仮定されます。皮質骨または海綿骨の体積コンパートメントで生成された
 # > ポロニウムは、その骨の種類に応じた基準代謝速度で血漿2に移行するものと仮定されます。
 
-  {*}/Blood               Plasma2                1000
-  {Pu}/Blood0             Plasma2                1000
-  {Pu}/Blood1             Plasma2                1000
-  {Pu}/Blood2             Plasma2                1000
-  {*}/Plasma              Plasma2                1000
+  {*}/Blood               Plasma1                1000
+  {Pu}/Blood0             Plasma1                1000
+  {Pu}/Blood1             Plasma1                1000
+  {Pu}/Blood2             Plasma1                1000
+  {*}/Plasma              Plasma1                1000
   {Po}/Plasma1            Plasma1                   ---
   {Po}/Plasma2            Plasma2                   ---
   {Po}/Plasma3            Plasma3                   ---
@@ -157,16 +157,16 @@ $if progeny
 
   {*}/C-bone-S            C-bone-S                  ---
   {*}/T-bone-S            T-bone-S                  ---
-  {*}/Exch-C-bone-V       Plasma2               $(0.03 / 365)
-  {*}/Exch-T-bone-V       Plasma2               $(0.18 / 365)
-  {*}/Noch-C-bone-V       Plasma2               $(0.03 / 365)
-  {*}/Noch-T-bone-V       Plasma2               $(0.18 / 365)
-  {*}/C-bone-V            Plasma2               $(0.03 / 365)
-  {*}/T-bone-V            Plasma2               $(0.18 / 365)
+  {*}/Exch-C-bone-V       Plasma1               $(0.03 / 365)
+  {*}/Exch-T-bone-V       Plasma1               $(0.18 / 365)
+  {*}/Noch-C-bone-V       Plasma1               $(0.03 / 365)
+  {*}/Noch-T-bone-V       Plasma1               $(0.18 / 365)
+  {*}/C-bone-V            Plasma1               $(0.03 / 365)
+  {*}/T-bone-V            Plasma1               $(0.18 / 365)
 
   {*}/C-marrow            C-marrow                  ---
   {*}/T-marrow            T-marrow                  ---
-  {Pu}/Liver0             Plasma2               $(0.693 / 7)    # 半減期7日
+  {Pu}/Liver0             Plasma1               $(0.693 / 7)    # 半減期7日
   {*}/Liver1              Liver1                    ---
   {*}/Liver2              Liver2                    ---
   {*}/Kidneys1            Kidneys1                  ---
@@ -177,9 +177,9 @@ $if progeny
   {*}/Spleen              Spleen                    ---
 
   {Po}/Other              Other                     ---
-  {^Po}/Other             Plasma2               $(0.693 / 7)    # 半減期7日
-  {*}/ST0                 Plasma2               $(0.693 / 7)    # 半減期7日
-  {*}/ST1                 Plasma2               $(0.693 / 7)    # 半減期7日
-  {*}/ST2                 Plasma2               $(0.693 / 7)    # 半減期7日
+  {^Po}/Other             Plasma1               $(0.693 / 7)    # 半減期7日
+  {*}/ST0                 Plasma1               $(0.693 / 7)    # 半減期7日
+  {*}/ST1                 Plasma1               $(0.693 / 7)    # 半減期7日
+  {*}/ST2                 Plasma1               $(0.693 / 7)    # 半減期7日
 
 $endif

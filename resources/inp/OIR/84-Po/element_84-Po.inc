@@ -100,19 +100,19 @@ $if progeny
   {Po}/Plasma1            Plasma1                   ---
   {Po}/Plasma2            Plasma2                   ---
   {Po}/Plasma3            Plasma3                   ---
-  {Bi,Pb,Tl}/Plasma       Plasma2                1000
-  {Hg}/Plasma1            Plasma2                1000
-  {Hg}/Plasma2            Plasma2                1000
+  {Bi,Pb,Tl}/Plasma       Plasma1                1000
+  {Hg}/Plasma1            Plasma1                1000
+  {Hg}/Plasma2            Plasma1                1000
   {Po,Bi,Pb,Tl,Hg}/RBC    RBC                       ---
-  {Au}/Blood1             Plasma2                1000
-  {Au}/Blood2             Plasma2                1000
+  {Au}/Blood1             Plasma1                1000
+  {Au}/Blood2             Plasma1                1000
 
   {*}/C-bone-S            C-bone-S                  ---
   {*}/T-bone-S            T-bone-S                  ---
-  {Pb}/Exch-C-bone-V      Plasma2               $(0.03 / 365)
-  {Pb}/Exch-T-bone-V      Plasma2               $(0.18 / 365)
-  {Pb}/Noch-C-bone-V      Plasma2               $(0.03 / 365)
-  {Pb}/Noch-T-bone-V      Plasma2               $(0.18 / 365)
+  {Pb}/Exch-C-bone-V      Plasma1               $(0.03 / 365)
+  {Pb}/Exch-T-bone-V      Plasma1               $(0.18 / 365)
+  {Pb}/Noch-C-bone-V      Plasma1               $(0.03 / 365)
+  {Pb}/Noch-T-bone-V      Plasma1               $(0.18 / 365)
 
   {Po,Bi,Pb}/Liver1       Liver1                    ---
   {Po,Bi,Pb}/Liver2       Liver2                    ---
@@ -128,11 +128,11 @@ $if progeny
   {*}/Spleen              Spleen                    ---
 
   {Po}/Other              Other                     ---
-  {^Po}/Other             Plasma2               $(0.693 / 7)
-  {*}/ST0                 Plasma2               $(0.693 / 7)
-  {*}/ST1                 Plasma2               $(0.693 / 7)
-  {*}/ST2                 Plasma2               $(0.693 / 7)
-  {*}/Other1              Plasma2               $(0.693 / 7)
-  {*}/Other2              Plasma2               $(0.693 / 7)
+  {^Po}/Other             Plasma1               $(0.693 / 7)
+  {*}/ST0                 Plasma1               $(0.693 / 7)
+  {*}/ST1                 Plasma1               $(0.693 / 7)
+  {*}/ST2                 Plasma1               $(0.693 / 7)
+  {*}/Other1              Plasma1               $(0.693 / 7)
+  {*}/Other2              Plasma1               $(0.693 / 7)
 
 $endif
