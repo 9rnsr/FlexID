@@ -240,6 +240,21 @@ internal class LogOut : IDisposable
         writer.Flush();
     }
 
+    public void WriteOutOtherSourceRegionDetails()
+    {
+        writer.WriteLine();
+        writer.WriteLine($"OtherSourceRegionDetails:");
+
+        var nuclidesColumnWidth = data.Nuclides.Max(n => n.Name.Length) + 1;
+
+        foreach (var nuclide in data.Nuclides)
+        {
+            writer.Write($"{nuclide.Name.PadRight(nuclidesColumnWidth)}");
+            writer.Write(string.Join(",", nuclide.OtherSourceRegions));
+            writer.WriteLine();
+        }
+    }
+
     public void WriteOutScoefficients()
     {
         var printScoeff = data.PrintScoefficients;
@@ -275,9 +290,6 @@ internal class LogOut : IDisposable
                     writer.WriteLine(line);
             }
 
-            writer.WriteLine();
-            writer.WriteLine($"Source regions those are part of '{otherSourceRegion}':");
-            writer.WriteLine(string.Join(",", nuclide.OtherSourceRegions));
             writer.WriteLine();
             writer.WriteLine($"S-Coefficient values from '{otherSourceRegion}' to each target regions:");
             writer.WriteLine($"{"  T/S",-10} {otherSourceRegion + "(Male)",-14} {otherSourceRegion + "(Female)",-14}");
