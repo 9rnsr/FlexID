@@ -1,0 +1,6 @@
+Radionuclide	Rn-220
+Units	Sv per Bq
+
+Material	Dose Coefficient e(50)	Dose Coefficients hT(50)	Bone marrow	Colon	Lung	Stomach	Breast	Ovaries	Testes	Urinary bladder	Oesophagus	Liver	Thyroid	Bone Surface	Brain	Salivary glands	Skin	Adrenals	ET of HRTM	Gall bladder	Heart	Kidneys	Lymphatic nodes	Muscle	Oral mucosa	Pancreas	Prostate	Small intestine	Spleen	Thymus	Uterus
+Inhalation	1.77E-10	Male	2.90E-11	2.18E-11	1.22E-9	2.07E-11	1.05E-11	0.00E+0	1.20E-11	1.03E-11	2.07E-11	4.73E-11	1.64E-11	3.03E-11	1.13E-11	1.13E-11	1.11E-11	1.90E-11	2.06E-10	1.14E-11	1.65E-11	1.23E-10	1.21E-11	1.04E-11	1.18E-11	1.89E-11	1.14E-11	2.16E-11	2.66E-11	1.14E-11	0.00E+0
+		Female	3.75E-11	2.75E-11	1.37E-9	2.68E-11	2.85E-12	1.91E-11	0.00E+0	1.55E-11	2.68E-11	6.17E-11	2.25E-11	4.02E-11	1.64E-11	1.60E-11	1.59E-11	2.48E-11	2.41E-10	1.60E-11	2.36E-11	1.45E-10	1.77E-11	1.56E-11	1.64E-11	2.55E-11	0.00E+0	2.79E-11	3.24E-11	1.60E-11	1.60E-11
