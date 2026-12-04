@@ -1,0 +1,9 @@
+[title]
+Rn-222 Ingestion
+
+[nuclide]
+  Rn-222  Po-218
+  Pb-214  Bi-214  Po-214
+  Tl-210  Pb-210  Bi-210  Po-210  Tl-206
+
+[include:../common_86-Rn_ing.inc]
