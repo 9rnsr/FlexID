@@ -257,19 +257,22 @@ internal class LogOut : IDisposable
 
     public void WriteOutScoefficients()
     {
-        var printScoeff = data.PrintScoefficients;
+        if (!data.PrintScoefficients)
+            return;
 
-        var sourceRegions = data.SourceRegions.Select(s => s.Name).ToArray();
+        writer.WriteLine();
+        writer.WriteLine("S-Coefficients:");
+
         var otherSourceRegion = "Other";
+        var sourceRegions = data.SourceRegions.Select(s => s.Name).Concat([otherSourceRegion]).ToArray();
 
         foreach (var nuclide in data.Nuclides)
         {
-            writer.WriteLine();
-            writer.WriteLine($"Nuclide: {nuclide.Name}");
-
             if (nuclide.IsStable)
             {
-                writer.WriteLine($"No S-coefficients for Stable nuclide.");
+                writer.WriteLine();
+                writer.WriteLine($"- Nuclide: {nuclide.Name}");
+                writer.WriteLine($"  No S-coefficients for Stable nuclide.");
                 continue;
             }
 
@@ -277,33 +280,20 @@ internal class LogOut : IDisposable
             var scoeffTableM = data.SCoeffTablesM[indexN];
             var scoeffTableF = data.SCoeffTablesF[indexN];
 
-            if (printScoeff)
+            writer.WriteLine();
+            writer.WriteLine($"  {nuclide.Name} (Adult Male):");
+            foreach (var line in CalcScoeff.GenerateScoeffFileContent(scoeffTableM, sourceRegions, data.TargetRegions))
             {
-                writer.WriteLine();
-                writer.WriteLine($"S-Coefficients (Adult Male):");
-                foreach (var line in CalcScoeff.GenerateScoeffFileContent(scoeffTableM, sourceRegions, data.TargetRegions))
-                    writer.WriteLine(line);
-
-                writer.WriteLine();
-                writer.WriteLine($"S-Coefficients (Adult Female):");
-                foreach (var line in CalcScoeff.GenerateScoeffFileContent(scoeffTableF, sourceRegions, data.TargetRegions))
-                    writer.WriteLine(line);
+                writer.Write("  ");
+                writer.WriteLine(line);
             }
 
             writer.WriteLine();
-            writer.WriteLine($"S-Coefficient values from '{otherSourceRegion}' to each target regions:");
-            writer.WriteLine($"{"  T/S",-10} {otherSourceRegion + "(Male)",-14} {otherSourceRegion + "(Female)",-14}");
-
-            var scoeffOtherM = scoeffTableM[otherSourceRegion];
-            var scoeffOtherF = scoeffTableF[otherSourceRegion];
-
-            foreach (var targetRegion in data.TargetRegions)
+            writer.WriteLine($"  {nuclide.Name} (Adult Female):");
+            foreach (var line in CalcScoeff.GenerateScoeffFileContent(scoeffTableF, sourceRegions, data.TargetRegions))
             {
-                var indexT = Array.IndexOf(data.TargetRegions, targetRegion);
-                var scoeffM = scoeffOtherM[indexT];
-                var scoeffF = scoeffOtherF[indexT];
-
-                writer.WriteLine($"{targetRegion,-10} {scoeffM:0.00000000E+00} {scoeffF:0.00000000E+00}");
+                writer.Write("  ");
+                writer.WriteLine(line);
             }
         }
 

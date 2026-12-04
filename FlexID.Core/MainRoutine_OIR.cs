@@ -69,7 +69,8 @@ public class MainRoutine_OIR
             logOut.WriteOutTransfers();
             logOut.WriteOutOtherSourceRegionDetails();
 
-            InputDataReader_OIR.SetSCoefficients(data);
+            if (!DryRun || data.PrintScoefficients)
+                InputDataReader_OIR.SetSCoefficients(data);
             logOut.WriteOutScoefficients();
         }
 
