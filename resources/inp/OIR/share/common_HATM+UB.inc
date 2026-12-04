@@ -42,6 +42,36 @@
   UB-con                  Urine                    12
 
 
+[{He,Ne,Ar,Kr,Xe,Rn}:transfer]
+#-----------------------+---------------------+--------------------
+# From                  | To                  | Transfer Coef.[/d]
+#-----------------------+---------------------+--------------------
+
+$if parent
+
+# 親核種としての貴ガス(OIRでは86-Rnのみ)では、HATM内の移行経路を設定する。
+
+# ICRP Publ.130 p.76 Table 3.4 & footnote
+  Oralcavity              Oesophagus-f           6480
+  Oralcavity              Oesophagus-s            720
+  Oesophagus-f            St-con                12343
+  Oesophagus-s            St-con                 2160
+  St-con                  SI-con                   20.57
+  SI-con                  RC-con                    6
+  SI-conRe                RC-con                    6
+  RC-con                  LC-con                    2
+  LC-con                  RS-con                    2
+  RS-con                  Faeces                    2
+
+# λ(SI->Blood) = fA * λ(SI->RC) / (1 - fA)
+# SI-con                  $Blood        $(fA    * 6 / (1 - fA   ))
+# SI-conRe                $Blood        $(fA_Re * 6 / (1 - fA_Re))
+
+# ICRP Publ.130 p.85 Para.172
+  UB-con                  Urine                    12
+
+$else
+
 # ICRP Publ.130 p.45 Para.38
 # > (38) Noble gases produced in compartments of the respiratory tract and in the
 # > alimentary tract models by radioactive decay are assumed to escape from these
@@ -62,11 +92,6 @@
 # > (129) 計算のために、この一連の報告書では、呼吸器系内で子孫核種として生成される
 # > ラドンを含む希ガスが100 d⁻¹の速度で体から排出されるという仮定を適用しています。
 
-[{He,Ne,Ar,Kr,Xe,Rn}:transfer]
-#-----------------------+---------------------+--------------------
-# From                  | To                  | Transfer Coef.[/d]
-#-----------------------+---------------------+--------------------
-
   Oralcavity              Exhaled                 100
   Oesophagus-f            Exhaled                 100
   Oesophagus-s            Exhaled                 100
@@ -79,6 +104,8 @@
 
 # ICRP Publ.130 p.85 Para.172
   UB-con                  Exhaled                  12
+
+$endif
 
 
 [{*}:transfer]
