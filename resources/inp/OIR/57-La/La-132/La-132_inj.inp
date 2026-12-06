@@ -1,0 +1,7 @@
+[title]
+La-132 Injection
+
+[nuclide]
+  La-132
+
+[include:../common_57-La_inj.inc]

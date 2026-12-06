@@ -1,0 +1,7 @@
+[title]
+La-129 Ingestion
+
+[nuclide]
+  La-129  Ba-129m  Ba-129  Cs-129
+
+[include:../common_57-La_ing.inc]

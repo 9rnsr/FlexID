@@ -1,0 +1,7 @@
+[title]
+La-143 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  La-143  Ce-143  Pr-143
+
+[include:../common_57-La_inh_Aerosols-Dioxide.inc]

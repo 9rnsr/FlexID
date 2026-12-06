@@ -1,0 +1,7 @@
+[title]
+La-133 Inhalation, Aerosols Type S
+
+[nuclide]
+  La-133  Ba-133
+
+[include:../common_57-La_inh_Aerosols-TypeS.inc]
