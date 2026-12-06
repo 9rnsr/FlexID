@@ -1,0 +1,7 @@
+[title]
+Sm-142 Inhalation, Aerosols Water-soluble forms
+
+[nuclide]
+  Sm-142  Pm-142
+
+[include:../common_62-Sm_inh_Aerosols-WaterSoluble.inc]

@@ -1,0 +1,7 @@
+[title]
+Sm-141m Injection
+
+[nuclide]
+  Sm-141m  Sm-141  Pm-141  Nd-141m  Nd-141
+
+[include:../common_62-Sm_inj.inc]

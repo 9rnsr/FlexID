@@ -1,0 +1,7 @@
+[title]
+Sm-147 Injection
+
+[nuclide]
+  Sm-147
+
+[include:../common_62-Sm_inj.inc]

@@ -1,0 +1,7 @@
+[title]
+Sm-146 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  Sm-146
+
+[include:../common_62-Sm_inh_Aerosols-Dioxide.inc]

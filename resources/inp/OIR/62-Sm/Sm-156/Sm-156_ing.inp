@@ -1,0 +1,7 @@
+[title]
+Sm-156 Ingestion
+
+[nuclide]
+  Sm-156  Eu-156
+
+[include:../common_62-Sm_ing.inc]

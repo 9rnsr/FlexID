@@ -1,0 +1,7 @@
+[title]
+Sm-145 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  Sm-145  Pm-145
+
+[include:../common_62-Sm_inh_Aerosols-Dioxide.inc]

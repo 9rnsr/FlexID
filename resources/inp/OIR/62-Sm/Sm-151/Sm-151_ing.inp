@@ -1,0 +1,7 @@
+[title]
+Sm-151 Ingestion
+
+[nuclide]
+  Sm-151
+
+[include:../common_62-Sm_ing.inc]

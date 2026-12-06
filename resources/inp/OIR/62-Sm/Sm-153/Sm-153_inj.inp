@@ -1,0 +1,7 @@
+[title]
+Sm-153 Injection
+
+[nuclide]
+  Sm-153
+
+[include:../common_62-Sm_inj.inc]

@@ -1,0 +1,7 @@
+[title]
+Sm-142 Injection
+
+[nuclide]
+  Sm-142  Pm-142
+
+[include:../common_62-Sm_inj.inc]
