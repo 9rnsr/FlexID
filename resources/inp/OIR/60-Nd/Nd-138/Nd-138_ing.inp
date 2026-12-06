@@ -1,0 +1,7 @@
+[title]
+Nd-138 Ingestion
+
+[nuclide]
+  Nd-138  Pr-138
+
+[include:../common_60-Nd_ing.inc]

@@ -1,0 +1,7 @@
+[title]
+Nd-140 Injection
+
+[nuclide]
+  Nd-140  Pr-140
+
+[include:../common_60-Nd_inj.inc]

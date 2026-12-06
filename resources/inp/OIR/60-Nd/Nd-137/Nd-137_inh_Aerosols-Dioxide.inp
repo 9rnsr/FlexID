@@ -1,0 +1,7 @@
+[title]
+Nd-137 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  Nd-137  Pr-137  Ce-137  La-137
+
+[include:../common_60-Nd_inh_Aerosols-Dioxide.inc]

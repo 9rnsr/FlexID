@@ -1,0 +1,7 @@
+[title]
+Nd-136 Inhalation, Aerosols Type S
+
+[nuclide]
+  Nd-136  Pr-136
+
+[include:../common_60-Nd_inh_Aerosols-TypeS.inc]

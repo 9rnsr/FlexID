@@ -1,0 +1,7 @@
+[title]
+Nd-139m Inhalation, Aerosols Water-soluble forms
+
+[nuclide]
+  Nd-139m  Nd-139  Pr-139  Ce-139
+
+[include:../common_60-Nd_inh_Aerosols-WaterSoluble.inc]

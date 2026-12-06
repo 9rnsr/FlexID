@@ -1,0 +1,7 @@
+[title]
+Nd-144 Inhalation, Aerosols Water-soluble forms
+
+[nuclide]
+  Nd-144
+
+[include:../common_60-Nd_inh_Aerosols-WaterSoluble.inc]

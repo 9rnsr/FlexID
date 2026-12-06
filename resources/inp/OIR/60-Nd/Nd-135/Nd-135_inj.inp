@@ -1,0 +1,7 @@
+[title]
+Nd-135 Injection
+
+[nuclide]
+  Nd-135  Pr-135  Ce-135  La-135
+
+[include:../common_60-Nd_inj.inc]

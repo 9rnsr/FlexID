@@ -1,0 +1,7 @@
+[title]
+Nd-135 Inhalation, Aerosols Type F
+
+[nuclide]
+  Nd-135  Pr-135  Ce-135  La-135
+
+[include:../common_60-Nd_inh_Aerosols-TypeF.inc]
