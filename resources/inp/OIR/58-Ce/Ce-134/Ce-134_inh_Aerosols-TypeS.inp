@@ -1,0 +1,7 @@
+[title]
+Ce-134 Inhalation, Aerosols Type S
+
+[nuclide]
+  Ce-134  La-134
+
+[include:../common_58-Ce_inh_Aerosols-TypeS.inc]

@@ -1,0 +1,7 @@
+[title]
+Ce-132 Injection
+
+[nuclide]
+  Ce-132  La-132
+
+[include:../common_58-Ce_inj.inc]

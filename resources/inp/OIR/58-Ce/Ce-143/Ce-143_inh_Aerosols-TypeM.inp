@@ -1,0 +1,7 @@
+[title]
+Ce-143 Inhalation, Aerosols Type M
+
+[nuclide]
+  Ce-143  Pr-143
+
+[include:../common_58-Ce_inh_Aerosols-TypeM.inc]

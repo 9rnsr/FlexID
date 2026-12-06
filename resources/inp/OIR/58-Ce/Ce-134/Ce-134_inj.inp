@@ -1,0 +1,7 @@
+[title]
+Ce-134 Injection
+
+[nuclide]
+  Ce-134  La-134
+
+[include:../common_58-Ce_inj.inc]

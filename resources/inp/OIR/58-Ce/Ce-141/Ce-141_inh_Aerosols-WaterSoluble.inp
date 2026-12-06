@@ -1,0 +1,7 @@
+[title]
+Ce-141 Inhalation, Aerosols Water-soluble forms
+
+[nuclide]
+  Ce-141
+
+[include:../common_58-Ce_inh_Aerosols-WaterSoluble.inc]

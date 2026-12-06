@@ -1,0 +1,7 @@
+[title]
+Ce-130 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  Ce-130  La-130
+
+[include:../common_58-Ce_inh_Aerosols-Dioxide.inc]

@@ -1,0 +1,7 @@
+[title]
+Ce-144 Injection
+
+[nuclide]
+  Ce-144  Pr-144m  Pr-144  Nd-144
+
+[include:../common_58-Ce_inj.inc]
