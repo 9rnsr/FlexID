@@ -1,0 +1,7 @@
+[title]
+Pm-143 Inhalation, Aerosols Type F
+
+[nuclide]
+  Pm-143
+
+[include:../common_61-Pm_inh_Aerosols-TypeF.inc]

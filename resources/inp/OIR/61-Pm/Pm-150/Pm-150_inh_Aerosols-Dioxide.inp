@@ -1,0 +1,7 @@
+[title]
+Pm-150 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  Pm-150
+
+[include:../common_61-Pm_inh_Aerosols-Dioxide.inc]

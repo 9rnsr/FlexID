@@ -1,0 +1,7 @@
+[title]
+Pm-148 Inhalation, Aerosols Type M
+
+[nuclide]
+  Pm-148  Sm-148  Nd-144
+
+[include:../common_61-Pm_inh_Aerosols-TypeM.inc]

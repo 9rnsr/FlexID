@@ -1,0 +1,7 @@
+[title]
+Pm-144 Inhalation, Aerosols Type S
+
+[nuclide]
+  Pm-144  Nd-144
+
+[include:../common_61-Pm_inh_Aerosols-TypeS.inc]

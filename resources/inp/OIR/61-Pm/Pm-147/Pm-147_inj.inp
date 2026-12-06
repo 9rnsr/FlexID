@@ -1,0 +1,7 @@
+[title]
+Pm-147 Injection
+
+[nuclide]
+  Pm-147  Sm-147
+
+[include:../common_61-Pm_inj.inc]
