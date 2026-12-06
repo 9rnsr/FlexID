@@ -1,0 +1,7 @@
+[title]
+Pr-143 Inhalation, Aerosols Water-soluble forms
+
+[nuclide]
+  Pr-143
+
+[include:../common_59-Pr_inh_Aerosols-WaterSoluble.inc]

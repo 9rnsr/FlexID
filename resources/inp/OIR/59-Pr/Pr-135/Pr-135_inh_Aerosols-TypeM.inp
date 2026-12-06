@@ -1,0 +1,7 @@
+[title]
+Pr-135 Inhalation, Aerosols Type M
+
+[nuclide]
+  Pr-135  Ce-135  La-135
+
+[include:../common_59-Pr_inh_Aerosols-TypeM.inc]

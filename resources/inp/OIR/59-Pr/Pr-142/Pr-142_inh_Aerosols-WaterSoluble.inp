@@ -1,0 +1,7 @@
+[title]
+Pr-142 Inhalation, Aerosols Water-soluble forms
+
+[nuclide]
+  Pr-142
+
+[include:../common_59-Pr_inh_Aerosols-WaterSoluble.inc]

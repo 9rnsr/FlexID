@@ -1,0 +1,7 @@
+[title]
+Pr-139 Ingestion
+
+[nuclide]
+  Pr-139  Ce-139
+
+[include:../common_59-Pr_ing.inc]

@@ -1,0 +1,7 @@
+[title]
+Pr-139 Inhalation, Aerosols Water-soluble forms
+
+[nuclide]
+  Pr-139  Ce-139
+
+[include:../common_59-Pr_inh_Aerosols-WaterSoluble.inc]

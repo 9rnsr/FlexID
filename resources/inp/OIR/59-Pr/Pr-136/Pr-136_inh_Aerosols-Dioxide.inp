@@ -1,0 +1,7 @@
+[title]
+Pr-136 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  Pr-136
+
+[include:../common_59-Pr_inh_Aerosols-Dioxide.inc]
