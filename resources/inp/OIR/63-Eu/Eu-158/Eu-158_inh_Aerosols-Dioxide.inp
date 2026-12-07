@@ -1,0 +1,7 @@
+[title]
+Eu-158 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  Eu-158
+
+[include:../common_63-Eu_inh_Aerosols-Dioxide.inc]

@@ -1,0 +1,7 @@
+[title]
+Eu-158 Inhalation, Aerosols Type F
+
+[nuclide]
+  Eu-158
+
+[include:../common_63-Eu_inh_Aerosols-TypeF.inc]

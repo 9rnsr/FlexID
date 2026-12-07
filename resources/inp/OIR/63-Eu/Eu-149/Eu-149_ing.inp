@@ -1,0 +1,7 @@
+[title]
+Eu-149 Ingestion
+
+[nuclide]
+  Eu-149
+
+[include:../common_63-Eu_ing.inc]

@@ -1,0 +1,7 @@
+[title]
+Eu-150m Ingestion
+
+[nuclide]
+  Eu-150m  Gd-150  Sm-146  (Nd-142)
+
+[include:../common_63-Eu_ing.inc]
