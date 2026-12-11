@@ -1,0 +1,7 @@
+[title]
+Tm-171 Inhalation, Aerosols Type M
+
+[nuclide]
+  Tm-171
+
+[include:../common_69-Tm_inh_Aerosols-TypeM.inc]
