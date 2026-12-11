@@ -1,0 +1,7 @@
+[title]
+Yb-175 Inhalation, Aerosols Type M
+
+[nuclide]
+  Yb-175
+
+[include:../common_70-Yb_inh_Aerosols-TypeM.inc]

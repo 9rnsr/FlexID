@@ -1,0 +1,7 @@
+[title]
+Yb-175 Ingestion
+
+[nuclide]
+  Yb-175
+
+[include:../common_70-Yb_ing.inc]

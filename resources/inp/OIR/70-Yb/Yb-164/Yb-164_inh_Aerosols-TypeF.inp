@@ -1,0 +1,7 @@
+[title]
+Yb-164 Inhalation, Aerosols Type F
+
+[nuclide]
+  Yb-164  Tm-164
+
+[include:../common_70-Yb_inh_Aerosols-TypeF.inc]

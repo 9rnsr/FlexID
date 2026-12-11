@@ -1,0 +1,7 @@
+[title]
+Yb-163 Inhalation, Aerosols Type S
+
+[nuclide]
+  Yb-163  Tm-163  Er-163  Ho-163
+
+[include:../common_70-Yb_inh_Aerosols-TypeS.inc]
