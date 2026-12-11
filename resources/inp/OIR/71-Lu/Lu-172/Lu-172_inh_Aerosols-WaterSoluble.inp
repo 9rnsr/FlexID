@@ -1,0 +1,7 @@
+[title]
+Lu-172 Inhalation, Aerosols Water-soluble forms
+
+[nuclide]
+  Lu-172
+
+[include:../common_71-Lu_inh_Aerosols-WaterSoluble.inc]

@@ -1,0 +1,7 @@
+[title]
+Lu-172 Inhalation, Aerosols Type M
+
+[nuclide]
+  Lu-172
+
+[include:../common_71-Lu_inh_Aerosols-TypeM.inc]

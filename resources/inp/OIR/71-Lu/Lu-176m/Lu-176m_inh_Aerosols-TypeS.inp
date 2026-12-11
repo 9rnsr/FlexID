@@ -1,0 +1,7 @@
+[title]
+Lu-176m Inhalation, Aerosols Type S
+
+[nuclide]
+  Lu-176m
+
+[include:../common_71-Lu_inh_Aerosols-TypeS.inc]

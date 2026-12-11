@@ -1,0 +1,7 @@
+[title]
+Lu-178 Inhalation, Aerosols Type F
+
+[nuclide]
+  Lu-178
+
+[include:../common_71-Lu_inh_Aerosols-TypeF.inc]

@@ -1,0 +1,7 @@
+[title]
+Lu-169 Inhalation, Aerosols Type S
+
+[nuclide]
+  Lu-169  Yb-169
+
+[include:../common_71-Lu_inh_Aerosols-TypeS.inc]

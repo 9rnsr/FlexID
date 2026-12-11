@@ -1,0 +1,7 @@
+[title]
+Lu-173 Injection
+
+[nuclide]
+  Lu-173
+
+[include:../common_71-Lu_inj.inc]
