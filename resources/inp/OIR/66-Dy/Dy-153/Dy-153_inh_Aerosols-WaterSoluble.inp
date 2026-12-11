@@ -1,0 +1,7 @@
+[title]
+Dy-153 Inhalation, Aerosols Water-soluble forms
+
+[nuclide]
+  Dy-153  Tb-153  Gd-153  Gd-149  Eu-149
+
+[include:../common_66-Dy_inh_Aerosols-WaterSoluble.inc]
