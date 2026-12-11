@@ -1,0 +1,7 @@
+[title]
+Tb-154 Injection
+
+[nuclide]
+  Tb-154
+
+[include:../common_65-Tb_inj.inc]

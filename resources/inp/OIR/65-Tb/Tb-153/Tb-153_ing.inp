@@ -1,0 +1,7 @@
+[title]
+Tb-153 Ingestion
+
+[nuclide]
+  Tb-153  Gd-153
+
+[include:../common_65-Tb_ing.inc]

@@ -1,0 +1,7 @@
+[title]
+Tb-157 Injection
+
+[nuclide]
+  Tb-157
+
+[include:../common_65-Tb_inj.inc]

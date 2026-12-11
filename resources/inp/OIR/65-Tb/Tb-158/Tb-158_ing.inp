@@ -1,0 +1,7 @@
+[title]
+Tb-158 Ingestion
+
+[nuclide]
+  Tb-158
+
+[include:../common_65-Tb_ing.inc]
