@@ -1,0 +1,7 @@
+[title]
+Ho-163 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  Ho-163
+
+[include:../common_67-Ho_inh_Aerosols-Dioxide.inc]

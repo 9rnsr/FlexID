@@ -1,0 +1,7 @@
+[title]
+Ho-155 Inhalation, Aerosols Type M
+
+[nuclide]
+  Ho-155  Dy-155  Tb-155
+
+[include:../common_67-Ho_inh_Aerosols-TypeM.inc]

@@ -1,0 +1,7 @@
+[title]
+Ho-154 Inhalation, Aerosols Type F
+
+[nuclide]
+  Ho-154  Dy-154  Tb-150  Gd-150  Eu-146  Sm-146
+
+[include:../common_67-Ho_inh_Aerosols-TypeF.inc]

@@ -1,0 +1,7 @@
+[title]
+Ho-156 Inhalation, Aerosols Type M
+
+[nuclide]
+  Ho-156
+
+[include:../common_67-Ho_inh_Aerosols-TypeM.inc]
