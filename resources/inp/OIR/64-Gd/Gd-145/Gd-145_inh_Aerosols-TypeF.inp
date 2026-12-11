@@ -1,0 +1,7 @@
+[title]
+Gd-145 Inhalation, Aerosols Type F
+
+[nuclide]
+  Gd-145  Eu-145  Sm-145  Pm-145
+
+[include:../common_64-Gd_inh_Aerosols-TypeF.inc]

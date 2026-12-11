@@ -1,0 +1,7 @@
+[title]
+Gd-153 Inhalation, Aerosols Type M
+
+[nuclide]
+  Gd-153
+
+[include:../common_64-Gd_inh_Aerosols-TypeM.inc]

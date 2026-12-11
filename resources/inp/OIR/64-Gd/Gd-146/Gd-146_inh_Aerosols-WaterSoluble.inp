@@ -1,0 +1,7 @@
+[title]
+Gd-146 Inhalation, Aerosols Water-soluble forms
+
+[nuclide]
+  Gd-146  Eu-146  Sm-146
+
+[include:../common_64-Gd_inh_Aerosols-WaterSoluble.inc]
