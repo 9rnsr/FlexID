@@ -1,0 +1,7 @@
+[title]
+Er-165 Injection
+
+[nuclide]
+  Er-165
+
+[include:../common_68-Er_inj.inc]

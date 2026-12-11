@@ -1,0 +1,7 @@
+[title]
+Er-171 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  Er-171  Tm-171
+
+[include:../common_68-Er_inh_Aerosols-Dioxide.inc]

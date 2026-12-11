@@ -1,0 +1,7 @@
+[title]
+Er-159 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  Er-159  Ho-159  Dy-159
+
+[include:../common_68-Er_inh_Aerosols-Dioxide.inc]

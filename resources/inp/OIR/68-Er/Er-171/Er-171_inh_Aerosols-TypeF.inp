@@ -1,0 +1,7 @@
+[title]
+Er-171 Inhalation, Aerosols Type F
+
+[nuclide]
+  Er-171  Tm-171
+
+[include:../common_68-Er_inh_Aerosols-TypeF.inc]
