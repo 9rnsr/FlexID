@@ -1,0 +1,7 @@
+[title]
+Ce-134 Ingestion
+
+[nuclide]
+  Ce-134  La-134
+
+[include:../common_58-Ce_ing.inc]

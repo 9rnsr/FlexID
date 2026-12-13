@@ -1,0 +1,7 @@
+[title]
+Sm-145 Injection
+
+[nuclide]
+  Sm-145  Pm-145
+
+[include:../common_62-Sm_inj.inc]

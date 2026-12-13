@@ -1,0 +1,7 @@
+[title]
+Er-165 Inhalation, Aerosols Type S
+
+[nuclide]
+  Er-165
+
+[include:../common_68-Er_inh_Aerosols-TypeS.inc]

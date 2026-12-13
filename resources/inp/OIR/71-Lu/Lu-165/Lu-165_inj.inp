@@ -1,0 +1,7 @@
+[title]
+Lu-165 Injection
+
+[nuclide]
+  Lu-165  Yb-165  Tm-165  Er-165
+
+[include:../common_71-Lu_inj.inc]

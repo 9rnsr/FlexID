@@ -1,0 +1,7 @@
+[title]
+La-135 Inhalation, Aerosols Type F
+
+[nuclide]
+  La-135
+
+[include:../common_57-La_inh_Aerosols-TypeF.inc]

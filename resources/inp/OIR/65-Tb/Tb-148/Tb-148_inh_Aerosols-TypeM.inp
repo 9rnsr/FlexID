@@ -1,0 +1,7 @@
+[title]
+Tb-148 Inhalation, Aerosols Type M
+
+[nuclide]
+  Tb-148  Gd-148
+
+[include:../common_65-Tb_inh_Aerosols-TypeM.inc]

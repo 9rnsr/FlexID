@@ -1,0 +1,7 @@
+[title]
+Eu-154 Inhalation, Aerosols Type S
+
+[nuclide]
+  Eu-154
+
+[include:../common_63-Eu_inh_Aerosols-TypeS.inc]

@@ -1,0 +1,7 @@
+[title]
+Lu-167 Inhalation, Aerosols Water-soluble forms
+
+[nuclide]
+  Lu-167  Yb-167  Tm-167
+
+[include:../common_71-Lu_inh_Aerosols-WaterSoluble.inc]

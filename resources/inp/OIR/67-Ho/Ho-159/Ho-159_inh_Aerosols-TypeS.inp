@@ -1,0 +1,7 @@
+[title]
+Ho-159 Inhalation, Aerosols Type S
+
+[nuclide]
+  Ho-159  Dy-159
+
+[include:../common_67-Ho_inh_Aerosols-TypeS.inc]

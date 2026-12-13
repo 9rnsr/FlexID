@@ -1,0 +1,7 @@
+[title]
+Er-172 Inhalation, Aerosols Type M
+
+[nuclide]
+  Er-172  Tm-172
+
+[include:../common_68-Er_inh_Aerosols-TypeM.inc]

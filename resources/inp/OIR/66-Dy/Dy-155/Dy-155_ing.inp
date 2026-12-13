@@ -1,0 +1,7 @@
+[title]
+Dy-155 Ingestion
+
+[nuclide]
+  Dy-155  Tb-155
+
+[include:../common_66-Dy_ing.inc]

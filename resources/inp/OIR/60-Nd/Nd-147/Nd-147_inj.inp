@@ -1,0 +1,7 @@
+[title]
+Nd-147 Injection
+
+[nuclide]
+  Nd-147  Pm-147  Sm-147
+
+[include:../common_60-Nd_inj.inc]

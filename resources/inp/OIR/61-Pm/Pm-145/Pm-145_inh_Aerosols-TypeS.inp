@@ -1,0 +1,7 @@
+[title]
+Pm-145 Inhalation, Aerosols Type S
+
+[nuclide]
+  Pm-145
+
+[include:../common_61-Pm_inh_Aerosols-TypeS.inc]

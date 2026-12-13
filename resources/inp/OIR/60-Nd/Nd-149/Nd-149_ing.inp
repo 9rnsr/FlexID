@@ -1,0 +1,7 @@
+[title]
+Nd-149 Ingestion
+
+[nuclide]
+  Nd-149  Pm-149
+
+[include:../common_60-Nd_ing.inc]

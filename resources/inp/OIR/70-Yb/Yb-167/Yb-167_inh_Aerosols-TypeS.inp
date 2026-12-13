@@ -1,0 +1,7 @@
+[title]
+Yb-167 Inhalation, Aerosols Type S
+
+[nuclide]
+  Yb-167  Tm-167
+
+[include:../common_70-Yb_inh_Aerosols-TypeS.inc]

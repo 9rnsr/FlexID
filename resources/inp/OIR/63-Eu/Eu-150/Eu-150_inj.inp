@@ -1,0 +1,7 @@
+[title]
+Eu-150 Injection
+
+[nuclide]
+  Eu-150
+
+[include:../common_63-Eu_inj.inc]

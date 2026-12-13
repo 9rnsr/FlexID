@@ -1,0 +1,7 @@
+[title]
+Ce-133m Injection
+
+[nuclide]
+  Ce-133m  La-133  Ba-133
+
+[include:../common_58-Ce_inj.inc]

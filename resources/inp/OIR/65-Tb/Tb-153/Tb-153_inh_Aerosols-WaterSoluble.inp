@@ -1,0 +1,7 @@
+[title]
+Tb-153 Inhalation, Aerosols Water-soluble forms
+
+[nuclide]
+  Tb-153  Gd-153
+
+[include:../common_65-Tb_inh_Aerosols-WaterSoluble.inc]

@@ -1,0 +1,7 @@
+[title]
+Pr-144 Ingestion
+
+[nuclide]
+  Pr-144  Nd-144
+
+[include:../common_59-Pr_ing.inc]

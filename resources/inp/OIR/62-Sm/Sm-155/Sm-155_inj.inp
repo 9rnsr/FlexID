@@ -1,0 +1,7 @@
+[title]
+Sm-155 Injection
+
+[nuclide]
+  Sm-155  Eu-155
+
+[include:../common_62-Sm_inj.inc]

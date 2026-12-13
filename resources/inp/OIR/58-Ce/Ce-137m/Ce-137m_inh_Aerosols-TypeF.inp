@@ -1,0 +1,7 @@
+[title]
+Ce-137m Inhalation, Aerosols Type F
+
+[nuclide]
+  Ce-137m  Ce-137  La-137
+
+[include:../common_58-Ce_inh_Aerosols-TypeF.inc]

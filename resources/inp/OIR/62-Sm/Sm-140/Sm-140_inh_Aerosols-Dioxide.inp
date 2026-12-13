@@ -1,0 +1,7 @@
+[title]
+Sm-140 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  Sm-140  Pm-140  Nd-140  Pr-140
+
+[include:../common_62-Sm_inh_Aerosols-Dioxide.inc]

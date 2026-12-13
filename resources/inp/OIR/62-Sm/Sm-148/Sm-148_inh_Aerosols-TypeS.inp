@@ -1,0 +1,7 @@
+[title]
+Sm-148 Inhalation, Aerosols Type S
+
+[nuclide]
+  Sm-148  Nd-144
+
+[include:../common_62-Sm_inh_Aerosols-TypeS.inc]

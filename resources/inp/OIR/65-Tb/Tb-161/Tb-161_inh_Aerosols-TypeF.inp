@@ -1,0 +1,7 @@
+[title]
+Tb-161 Inhalation, Aerosols Type F
+
+[nuclide]
+  Tb-161
+
+[include:../common_65-Tb_inh_Aerosols-TypeF.inc]

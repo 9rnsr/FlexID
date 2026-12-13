@@ -1,0 +1,7 @@
+[title]
+Ho-164 Inhalation, Aerosols Type F
+
+[nuclide]
+  Ho-164
+
+[include:../common_67-Ho_inh_Aerosols-TypeF.inc]

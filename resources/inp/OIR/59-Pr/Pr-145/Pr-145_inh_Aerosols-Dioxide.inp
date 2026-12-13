@@ -1,0 +1,7 @@
+[title]
+Pr-145 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  Pr-145
+
+[include:../common_59-Pr_inh_Aerosols-Dioxide.inc]

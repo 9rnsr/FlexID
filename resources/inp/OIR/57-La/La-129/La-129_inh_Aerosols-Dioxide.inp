@@ -1,0 +1,7 @@
+[title]
+La-129 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  La-129  Ba-129m  Ba-129  Cs-129
+
+[include:../common_57-La_inh_Aerosols-Dioxide.inc]

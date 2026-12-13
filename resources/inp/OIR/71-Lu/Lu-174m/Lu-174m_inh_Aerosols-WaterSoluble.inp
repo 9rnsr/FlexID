@@ -1,0 +1,7 @@
+[title]
+Lu-174m Inhalation, Aerosols Water-soluble forms
+
+[nuclide]
+  Lu-174m  Lu-174
+
+[include:../common_71-Lu_inh_Aerosols-WaterSoluble.inc]

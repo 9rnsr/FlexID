@@ -1,0 +1,7 @@
+[title]
+Nd-147 Inhalation, Aerosols Water-soluble forms
+
+[nuclide]
+  Nd-147  Pm-147  Sm-147
+
+[include:../common_60-Nd_inh_Aerosols-WaterSoluble.inc]

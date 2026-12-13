@@ -1,0 +1,7 @@
+[title]
+Lu-174 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  Lu-174
+
+[include:../common_71-Lu_inh_Aerosols-Dioxide.inc]

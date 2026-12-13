@@ -1,0 +1,7 @@
+[title]
+Nd-141 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  Nd-141
+
+[include:../common_60-Nd_inh_Aerosols-Dioxide.inc]

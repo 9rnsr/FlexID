@@ -1,0 +1,7 @@
+[title]
+Sm-146 Ingestion
+
+[nuclide]
+  Sm-146
+
+[include:../common_62-Sm_ing.inc]

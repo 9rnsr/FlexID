@@ -1,0 +1,7 @@
+[title]
+Nd-138 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  Nd-138  Pr-138
+
+[include:../common_60-Nd_inh_Aerosols-Dioxide.inc]

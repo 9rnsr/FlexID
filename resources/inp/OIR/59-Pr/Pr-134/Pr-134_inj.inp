@@ -1,0 +1,7 @@
+[title]
+Pr-134 Injection
+
+[nuclide]
+  Pr-134  Ce-134  La-134
+
+[include:../common_59-Pr_inj.inc]

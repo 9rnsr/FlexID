@@ -1,0 +1,7 @@
+[title]
+Ho-157 Injection
+
+[nuclide]
+  Ho-157  Dy-157  Tb-157
+
+[include:../common_67-Ho_inj.inc]

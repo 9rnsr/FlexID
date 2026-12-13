@@ -1,0 +1,7 @@
+[title]
+Tm-165 Inhalation, Aerosols Type M
+
+[nuclide]
+  Tm-165  Er-165
+
+[include:../common_69-Tm_inh_Aerosols-TypeM.inc]

@@ -1,0 +1,7 @@
+[title]
+Yb-162 Inhalation, Aerosols Water-soluble forms
+
+[nuclide]
+  Yb-162  Tm-162
+
+[include:../common_70-Yb_inh_Aerosols-WaterSoluble.inc]
