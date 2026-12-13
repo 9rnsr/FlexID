@@ -1,0 +1,7 @@
+[title]
+Pr-138m Ingestion
+
+[nuclide]
+  Pr-138m
+
+[include:../common_59-Pr_ing.inc]

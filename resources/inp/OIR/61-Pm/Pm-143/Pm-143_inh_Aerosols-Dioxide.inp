@@ -1,0 +1,7 @@
+[title]
+Pm-143 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  Pm-143
+
+[include:../common_61-Pm_inh_Aerosols-Dioxide.inc]

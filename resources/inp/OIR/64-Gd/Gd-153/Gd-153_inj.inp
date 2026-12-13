@@ -1,0 +1,7 @@
+[title]
+Gd-153 Injection
+
+[nuclide]
+  Gd-153
+
+[include:../common_64-Gd_inj.inc]

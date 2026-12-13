@@ -1,0 +1,7 @@
+[title]
+Er-161 Inhalation, Aerosols Type F
+
+[nuclide]
+  Er-161  Ho-161
+
+[include:../common_68-Er_inh_Aerosols-TypeF.inc]

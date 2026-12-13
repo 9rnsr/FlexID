@@ -1,0 +1,7 @@
+[title]
+Pm-143 Injection
+
+[nuclide]
+  Pm-143
+
+[include:../common_61-Pm_inj.inc]

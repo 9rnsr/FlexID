@@ -1,0 +1,7 @@
+[title]
+Tm-166 Inhalation, Aerosols Type S
+
+[nuclide]
+  Tm-166
+
+[include:../common_69-Tm_inh_Aerosols-TypeS.inc]

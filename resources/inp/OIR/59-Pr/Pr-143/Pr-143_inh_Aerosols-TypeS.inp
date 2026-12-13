@@ -1,0 +1,7 @@
+[title]
+Pr-143 Inhalation, Aerosols Type S
+
+[nuclide]
+  Pr-143
+
+[include:../common_59-Pr_inh_Aerosols-TypeS.inc]

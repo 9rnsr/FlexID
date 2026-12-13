@@ -1,0 +1,7 @@
+[title]
+Tb-156n Inhalation, Aerosols Type S
+
+[nuclide]
+  Tb-156n  Tb-156
+
+[include:../common_65-Tb_inh_Aerosols-TypeS.inc]

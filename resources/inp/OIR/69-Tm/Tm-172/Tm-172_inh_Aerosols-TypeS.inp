@@ -1,0 +1,7 @@
+[title]
+Tm-172 Inhalation, Aerosols Type S
+
+[nuclide]
+  Tm-172
+
+[include:../common_69-Tm_inh_Aerosols-TypeS.inc]

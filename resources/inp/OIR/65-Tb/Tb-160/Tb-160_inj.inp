@@ -1,0 +1,7 @@
+[title]
+Tb-160 Injection
+
+[nuclide]
+  Tb-160
+
+[include:../common_65-Tb_inj.inc]

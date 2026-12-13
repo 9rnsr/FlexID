@@ -1,0 +1,7 @@
+[title]
+Nd-138 Inhalation, Aerosols Type M
+
+[nuclide]
+  Nd-138  Pr-138
+
+[include:../common_60-Nd_inh_Aerosols-TypeM.inc]

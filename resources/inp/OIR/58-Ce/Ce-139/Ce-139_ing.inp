@@ -1,0 +1,7 @@
+[title]
+Ce-139 Ingestion
+
+[nuclide]
+  Ce-139
+
+[include:../common_58-Ce_ing.inc]

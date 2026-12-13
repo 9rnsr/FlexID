@@ -1,0 +1,7 @@
+[title]
+Tm-162 Ingestion
+
+[nuclide]
+  Tm-162
+
+[include:../common_69-Tm_ing.inc]

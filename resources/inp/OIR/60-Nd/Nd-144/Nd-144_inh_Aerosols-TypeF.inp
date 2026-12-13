@@ -1,0 +1,7 @@
+[title]
+Nd-144 Inhalation, Aerosols Type F
+
+[nuclide]
+  Nd-144
+
+[include:../common_60-Nd_inh_Aerosols-TypeF.inc]

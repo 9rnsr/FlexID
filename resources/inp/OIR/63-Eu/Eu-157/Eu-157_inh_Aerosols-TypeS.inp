@@ -1,0 +1,7 @@
+[title]
+Eu-157 Inhalation, Aerosols Type S
+
+[nuclide]
+  Eu-157
+
+[include:../common_63-Eu_inh_Aerosols-TypeS.inc]

@@ -1,0 +1,7 @@
+[title]
+Eu-154 Inhalation, Aerosols Water-soluble forms
+
+[nuclide]
+  Eu-154
+
+[include:../common_63-Eu_inh_Aerosols-WaterSoluble.inc]

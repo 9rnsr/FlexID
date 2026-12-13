@@ -1,0 +1,7 @@
+[title]
+Tb-157 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  Tb-157
+
+[include:../common_65-Tb_inh_Aerosols-Dioxide.inc]

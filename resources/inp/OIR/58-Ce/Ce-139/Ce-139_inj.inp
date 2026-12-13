@@ -1,0 +1,7 @@
+[title]
+Ce-139 Injection
+
+[nuclide]
+  Ce-139
+
+[include:../common_58-Ce_inj.inc]

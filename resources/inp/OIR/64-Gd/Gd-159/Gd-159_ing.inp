@@ -1,0 +1,7 @@
+[title]
+Gd-159 Ingestion
+
+[nuclide]
+  Gd-159
+
+[include:../common_64-Gd_ing.inc]

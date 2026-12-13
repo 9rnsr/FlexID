@@ -1,0 +1,7 @@
+[title]
+Er-156 Ingestion
+
+[nuclide]
+  Er-156  Ho-156
+
+[include:../common_68-Er_ing.inc]

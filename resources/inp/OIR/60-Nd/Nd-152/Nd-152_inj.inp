@@ -1,0 +1,7 @@
+[title]
+Nd-152 Injection
+
+[nuclide]
+  Nd-152  Pm-152
+
+[include:../common_60-Nd_inj.inc]

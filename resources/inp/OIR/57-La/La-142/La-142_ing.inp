@@ -1,0 +1,7 @@
+[title]
+La-142 Ingestion
+
+[nuclide]
+  La-142
+
+[include:../common_57-La_ing.inc]

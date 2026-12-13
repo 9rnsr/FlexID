@@ -1,0 +1,7 @@
+[title]
+Ho-166 Ingestion
+
+[nuclide]
+  Ho-166
+
+[include:../common_67-Ho_ing.inc]

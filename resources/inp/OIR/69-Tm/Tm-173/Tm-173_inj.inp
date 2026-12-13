@@ -1,0 +1,7 @@
+[title]
+Tm-173 Injection
+
+[nuclide]
+  Tm-173
+
+[include:../common_69-Tm_inj.inc]

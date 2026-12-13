@@ -1,0 +1,7 @@
+[title]
+Ce-141 Inhalation, Aerosols Type F
+
+[nuclide]
+  Ce-141
+
+[include:../common_58-Ce_inh_Aerosols-TypeF.inc]

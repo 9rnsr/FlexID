@@ -1,0 +1,7 @@
+[title]
+Yb-178 Ingestion
+
+[nuclide]
+  Yb-178  Lu-178
+
+[include:../common_70-Yb_ing.inc]

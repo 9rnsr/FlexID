@@ -1,0 +1,7 @@
+[title]
+Gd-149 Inhalation, Aerosols Type M
+
+[nuclide]
+  Gd-149  Eu-149
+
+[include:../common_64-Gd_inh_Aerosols-TypeM.inc]

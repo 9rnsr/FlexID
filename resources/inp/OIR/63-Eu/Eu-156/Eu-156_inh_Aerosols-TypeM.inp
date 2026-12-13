@@ -1,0 +1,7 @@
+[title]
+Eu-156 Inhalation, Aerosols Type M
+
+[nuclide]
+  Eu-156
+
+[include:../common_63-Eu_inh_Aerosols-TypeM.inc]

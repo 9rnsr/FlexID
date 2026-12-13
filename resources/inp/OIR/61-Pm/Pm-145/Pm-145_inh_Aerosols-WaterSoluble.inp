@@ -1,0 +1,7 @@
+[title]
+Pm-145 Inhalation, Aerosols Water-soluble forms
+
+[nuclide]
+  Pm-145
+
+[include:../common_61-Pm_inh_Aerosols-WaterSoluble.inc]

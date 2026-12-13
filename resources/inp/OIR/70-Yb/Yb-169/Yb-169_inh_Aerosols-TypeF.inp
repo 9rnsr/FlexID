@@ -1,0 +1,7 @@
+[title]
+Yb-169 Inhalation, Aerosols Type F
+
+[nuclide]
+  Yb-169
+
+[include:../common_70-Yb_inh_Aerosols-TypeF.inc]

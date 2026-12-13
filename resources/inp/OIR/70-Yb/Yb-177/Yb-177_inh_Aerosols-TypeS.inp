@@ -1,0 +1,7 @@
+[title]
+Yb-177 Inhalation, Aerosols Type S
+
+[nuclide]
+  Yb-177  Lu-177
+
+[include:../common_70-Yb_inh_Aerosols-TypeS.inc]

@@ -1,0 +1,7 @@
+[title]
+Lu-177m Inhalation, Aerosols Dioxide
+
+[nuclide]
+  Lu-177m  Lu-177
+
+[include:../common_71-Lu_inh_Aerosols-Dioxide.inc]

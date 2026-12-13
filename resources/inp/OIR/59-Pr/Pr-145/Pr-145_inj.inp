@@ -1,0 +1,7 @@
+[title]
+Pr-145 Injection
+
+[nuclide]
+  Pr-145
+
+[include:../common_59-Pr_inj.inc]

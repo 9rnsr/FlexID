@@ -1,0 +1,7 @@
+[title]
+Nd-151 Inhalation, Aerosols Dioxide
+
+[nuclide]
+  Nd-151  Pm-151  Sm-151
+
+[include:../common_60-Nd_inh_Aerosols-Dioxide.inc]

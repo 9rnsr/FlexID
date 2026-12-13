@@ -1,0 +1,7 @@
+[title]
+Yb-162 Inhalation, Aerosols Type M
+
+[nuclide]
+  Yb-162  Tm-162
+
+[include:../common_70-Yb_inh_Aerosols-TypeM.inc]

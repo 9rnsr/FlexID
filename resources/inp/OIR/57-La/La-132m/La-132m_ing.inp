@@ -1,0 +1,7 @@
+[title]
+La-132m Ingestion
+
+[nuclide]
+  La-132m  La-132
+
+[include:../common_57-La_ing.inc]
