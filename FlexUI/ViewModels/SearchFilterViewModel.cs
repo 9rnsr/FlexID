@@ -16,10 +16,10 @@ public partial class SearchFilterViewModel : ViewModelBase, ISynchronizedViewFil
         TargetElements.ObserveChanged()
         .Subscribe(TargetElementsChanged).AddTo(disposables);
 
-        this.ObservePropertyChanged(vm => vm.TargetTitlePattern)
+        this.ObservePropertyChanged(vm => vm.TitlePattern)
         .Debounce(TimeSpan.FromMilliseconds(300))
         .ObserveOnCurrentSynchronizationContext()
-        .Subscribe(TargetTitlePatternChanged).AddTo(disposables);
+        .Subscribe(TitlePatternChanged).AddTo(disposables);
 
         IntakeFormsChanged();
     }
@@ -33,28 +33,28 @@ public partial class SearchFilterViewModel : ViewModelBase, ISynchronizedViewFil
     public ObservableList<string> TargetElements { get; } = [];
 
     [ObservableProperty]
-    public partial bool IsTargetElementsFiltered { get; private set; }
+    public partial bool IsElementsFiltered { get; private set; }
 
     [ObservableProperty]
-    public partial bool TargetIsInjecion { get; set; }
+    public partial bool IsInjecion { get; set; }
 
     [ObservableProperty]
-    public partial bool TargetIsIngestion { get; set; }
+    public partial bool IsIngestion { get; set; }
 
     [ObservableProperty]
-    public partial bool TargetIsInhalation { get; set; }
+    public partial bool IsInhalation { get; set; }
 
     [ObservableProperty]
-    public partial bool TargetIsTypeV { get; set; }
+    public partial bool IsInhalationTypeV { get; set; }
 
     [ObservableProperty]
-    public partial bool TargetIsTypeF { get; set; }
+    public partial bool IsInhalationTypeF { get; set; }
 
     [ObservableProperty]
-    public partial bool TargetIsTypeM { get; set; }
+    public partial bool IsInhalationTypeM { get; set; }
 
     [ObservableProperty]
-    public partial bool TargetIsTypeS { get; set; }
+    public partial bool IsInhalationTypeS { get; set; }
 
     [ObservableProperty]
     public partial bool IsInhalationEnabled { get; private set; }
@@ -63,10 +63,10 @@ public partial class SearchFilterViewModel : ViewModelBase, ISynchronizedViewFil
     public partial bool IsInhalationTypesEnabled { get; private set; }
 
     [ObservableProperty]
-    public partial bool IsTargetIntakesFiltered { get; private set; }
+    public partial bool IsIntakesFiltered { get; private set; }
 
     [ObservableProperty]
-    public partial string TargetTitlePattern { get; set; } = "";
+    public partial string TitlePattern { get; set; } = "";
 
     public event TypedEventHandler<SearchFilterViewModel, EventArgs>? Updated;
 
@@ -79,54 +79,54 @@ public partial class SearchFilterViewModel : ViewModelBase, ISynchronizedViewFil
             case NotifyCollectionChangedAction.Remove:
             case NotifyCollectionChangedAction.Replace:
                 _elementsPattern = new Regex($@"\b({string.Join("|", TargetElements)})\b");
-                IsTargetElementsFiltered = true;
+                IsElementsFiltered = true;
                 break;
 
             case NotifyCollectionChangedAction.Reset:
                 _elementsPattern = null;
-                IsTargetElementsFiltered = false;
+                IsElementsFiltered = false;
                 break;
         }
 
         Updated?.Invoke(this, EventArgs.Empty);
     }
 
-    partial void OnTargetIsInjecionChanged(bool value) => IntakeFormsChanged();
-    partial void OnTargetIsIngestionChanged(bool value) => IntakeFormsChanged();
-    partial void OnTargetIsInhalationChanged(bool value) => IntakeFormsChanged();
-    partial void OnTargetIsTypeVChanged(bool value) => IntakeFormsChanged();
-    partial void OnTargetIsTypeFChanged(bool value) => IntakeFormsChanged();
-    partial void OnTargetIsTypeMChanged(bool value) => IntakeFormsChanged();
-    partial void OnTargetIsTypeSChanged(bool value) => IntakeFormsChanged();
+    partial void OnIsInjecionChanged(bool value) => IntakeFormsChanged();
+    partial void OnIsIngestionChanged(bool value) => IntakeFormsChanged();
+    partial void OnIsInhalationChanged(bool value) => IntakeFormsChanged();
+    partial void OnIsInhalationTypeVChanged(bool value) => IntakeFormsChanged();
+    partial void OnIsInhalationTypeFChanged(bool value) => IntakeFormsChanged();
+    partial void OnIsInhalationTypeMChanged(bool value) => IntakeFormsChanged();
+    partial void OnIsInhalationTypeSChanged(bool value) => IntakeFormsChanged();
 
     private void IntakeFormsChanged()
     {
         //Debug.WriteLine($"IntakeFormsChanged");
         int i = 0;
         var intakeForms = new string[6];
-        if (TargetIsInjecion   /**/) intakeForms[i++] = "Injection";
-        if (TargetIsIngestion  /**/) intakeForms[i++] = "Ingestion";
-        if (TargetIsInhalation /**/) intakeForms[i++] = "Inhalation";
-        if (TargetIsTypeV      /**/) intakeForms[i++] = "Type[- ]?V";
-        if (TargetIsTypeF      /**/) intakeForms[i++] = "Type[- ]?F";
-        if (TargetIsTypeM      /**/) intakeForms[i++] = "Type[- ]?M";
-        if (TargetIsTypeS      /**/) intakeForms[i++] = "Type[- ]?S";
+        if (IsInjecion        /**/) intakeForms[i++] = "Injection";
+        if (IsIngestion       /**/) intakeForms[i++] = "Ingestion";
+        if (IsInhalation      /**/) intakeForms[i++] = "Inhalation";
+        if (IsInhalationTypeV /**/) intakeForms[i++] = "Type[- ]?V";
+        if (IsInhalationTypeF /**/) intakeForms[i++] = "Type[- ]?F";
+        if (IsInhalationTypeM /**/) intakeForms[i++] = "Type[- ]?M";
+        if (IsInhalationTypeS /**/) intakeForms[i++] = "Type[- ]?S";
         if (i != 0)
             _intakeFormsPattern = new Regex($@"\b({string.Join("|", intakeForms.AsSpan()[0..i])})\b");
         else
             _intakeFormsPattern = null;
 
-        IsInhalationEnabled = TargetIsInhalation ||
-            !(TargetIsTypeV || TargetIsTypeF || TargetIsTypeM || TargetIsTypeS);
+        IsInhalationEnabled = IsInhalation ||
+            !(IsInhalationTypeV || IsInhalationTypeF || IsInhalationTypeM || IsInhalationTypeS);
 
-        IsInhalationTypesEnabled = !TargetIsInhalation;
+        IsInhalationTypesEnabled = !IsInhalation;
 
-        IsTargetIntakesFiltered = _intakeFormsPattern is not null;
+        IsIntakesFiltered = _intakeFormsPattern is not null;
 
         Updated?.Invoke(this, EventArgs.Empty);
     }
 
-    private void TargetTitlePatternChanged(string value)
+    private void TitlePatternChanged(string value)
     {
         Regex? regex = null;
         if (value.Length != 0)
