@@ -59,7 +59,7 @@
             <i:Interaction.Behaviors>
               <vb:AccentDropDownButtonBehavior
                 AccentStyle="{StaticResource AccentDropDownButtonStyle}"
-                IsAccent="{x:Bind SearchFilter.IsTargetElementsFiltered, Mode=OneWay}"
+                IsAccent="{x:Bind SearchFilter.IsElementsFiltered, Mode=OneWay}"
                 NormalStyle="{x:Null}" />
             </i:Interaction.Behaviors>
             <DropDownButton.Flyout>
@@ -91,7 +91,7 @@
             <i:Interaction.Behaviors>
               <vb:AccentDropDownButtonBehavior
                 AccentStyle="{StaticResource AccentDropDownButtonStyle}"
-                IsAccent="{x:Bind SearchFilter.IsTargetIntakesFiltered, Mode=OneWay}"
+                IsAccent="{x:Bind SearchFilter.IsIntakesFiltered, Mode=OneWay}"
                 NormalStyle="{x:Null}" />
             </i:Interaction.Behaviors>
             <DropDownButton.Flyout>
@@ -103,33 +103,42 @@
                   <CheckBox
                     AccessKey="J"
                     Content="Injection"
-                    IsChecked="{x:Bind SearchFilter.TargetIsInjecion, Mode=TwoWay}" />
+                    IsChecked="{x:Bind SearchFilter.IsInjecion, Mode=TwoWay}" />
                   <CheckBox
                     AccessKey="G"
                     Content="Ingestion"
-                    IsChecked="{x:Bind SearchFilter.TargetIsIngestion, Mode=TwoWay}" />
+                    IsChecked="{x:Bind SearchFilter.IsIngestion, Mode=TwoWay}" />
                   <CheckBox
                     AccessKey="H"
                     Content="Inhalation"
-                    IsChecked="{x:Bind SearchFilter.TargetIsInhalation, Mode=TwoWay}" />
+                    IsChecked="{x:Bind SearchFilter.IsInhalation, Mode=TwoWay}"
+                    IsEnabled="{x:Bind SearchFilter.IsInhalationEnabled, Mode=OneWay}" />
 
                   <StackPanel
                     Margin="12,0,0,0"
-                    Spacing="16"
+                    Spacing="8"
                     KeyTipPlacementMode="Bottom"
                     Orientation="Horizontal">
                     <CheckBox
+                      AccessKey="V"
+                      Content="V"
+                      IsChecked="{x:Bind SearchFilter.IsInhalationTypeV, Mode=TwoWay}"
+                      IsEnabled="{x:Bind SearchFilter.IsInhalationTypesEnabled, Mode=OneWay}" />
+                    <CheckBox
                       AccessKey="F"
                       Content="F"
-                      IsChecked="{x:Bind SearchFilter.TargetIsTypeF, Mode=TwoWay}" />
+                      IsChecked="{x:Bind SearchFilter.IsInhalationTypeF, Mode=TwoWay}"
+                      IsEnabled="{x:Bind SearchFilter.IsInhalationTypesEnabled, Mode=OneWay}" />
                     <CheckBox
                       AccessKey="M"
                       Content="M"
-                      IsChecked="{x:Bind SearchFilter.TargetIsTypeM, Mode=TwoWay}" />
+                      IsChecked="{x:Bind SearchFilter.IsInhalationTypeM, Mode=TwoWay}"
+                      IsEnabled="{x:Bind SearchFilter.IsInhalationTypesEnabled, Mode=OneWay}" />
                     <CheckBox
                       AccessKey="S"
                       Content="S"
-                      IsChecked="{x:Bind SearchFilter.TargetIsTypeS, Mode=TwoWay}" />
+                      IsChecked="{x:Bind SearchFilter.IsInhalationTypeS, Mode=TwoWay}"
+                      IsEnabled="{x:Bind SearchFilter.IsInhalationTypesEnabled, Mode=OneWay}" />
                     <StackPanel.Resources>
                       <Style BasedOn="{StaticResource DefaultCheckBoxStyle}" TargetType="CheckBox">
                         <Setter Property="MinWidth" Value="0" />
@@ -146,7 +155,7 @@
             Grid.Column="2"
             AccessKey="F"
             PlaceholderText="Search Filter"
-            Text="{x:Bind SearchFilter.TargetTitlePattern, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
+            Text="{x:Bind SearchFilter.TitlePattern, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" />
         </Grid>
       </controls:Case>
 
