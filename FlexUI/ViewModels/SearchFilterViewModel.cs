@@ -16,15 +16,6 @@ public partial class SearchFilterViewModel : ViewModelBase, ISynchronizedViewFil
         TargetElements.ObserveChanged()
         .Subscribe(TargetElementsChanged).AddTo(disposables);
 
-        //Observable.Merge(
-        //    this.ObservePropertyChanged(vm => TargetIsInjecion),
-        //    this.ObservePropertyChanged(vm => TargetIsIngestion),
-        //    this.ObservePropertyChanged(vm => TargetIsInhalation),
-        //    this.ObservePropertyChanged(vm => TargetIsTypeF),
-        //    this.ObservePropertyChanged(vm => TargetIsTypeM),
-        //    this.ObservePropertyChanged(vm => TargetIsTypeS))
-        //.Subscribe(IntakeFormsChanged).AddTo(disposables);
-
         this.ObservePropertyChanged(vm => vm.TargetTitlePattern)
         .Debounce(TimeSpan.FromMilliseconds(300))
         .ObserveOnCurrentSynchronizationContext()
@@ -50,6 +41,9 @@ public partial class SearchFilterViewModel : ViewModelBase, ISynchronizedViewFil
 
     [ObservableProperty]
     public partial bool TargetIsInhalation { get; set; }
+
+    [ObservableProperty]
+    public partial bool TargetIsTypeV { get; set; }
 
     [ObservableProperty]
     public partial bool TargetIsTypeF { get; set; }
@@ -92,6 +86,7 @@ public partial class SearchFilterViewModel : ViewModelBase, ISynchronizedViewFil
     partial void OnTargetIsInjecionChanged(bool value) => IntakeFormsChanged();
     partial void OnTargetIsIngestionChanged(bool value) => IntakeFormsChanged();
     partial void OnTargetIsInhalationChanged(bool value) => IntakeFormsChanged();
+    partial void OnTargetIsTypeVChanged(bool value) => IntakeFormsChanged();
     partial void OnTargetIsTypeFChanged(bool value) => IntakeFormsChanged();
     partial void OnTargetIsTypeMChanged(bool value) => IntakeFormsChanged();
     partial void OnTargetIsTypeSChanged(bool value) => IntakeFormsChanged();
@@ -104,6 +99,7 @@ public partial class SearchFilterViewModel : ViewModelBase, ISynchronizedViewFil
         if (TargetIsInjecion   /**/) intakeForms[i++] = "Injection";
         if (TargetIsIngestion  /**/) intakeForms[i++] = "Ingestion";
         if (TargetIsInhalation /**/) intakeForms[i++] = "Inhalation";
+        if (TargetIsTypeV      /**/) intakeForms[i++] = "Type[- ]?V";
         if (TargetIsTypeF      /**/) intakeForms[i++] = "Type[- ]?F";
         if (TargetIsTypeM      /**/) intakeForms[i++] = "Type[- ]?M";
         if (TargetIsTypeS      /**/) intakeForms[i++] = "Type[- ]?S";

@@ -115,9 +115,13 @@
 
                   <StackPanel
                     Margin="12,0,0,0"
-                    Spacing="16"
+                    Spacing="8"
                     KeyTipPlacementMode="Bottom"
                     Orientation="Horizontal">
+                    <CheckBox
+                      AccessKey="V"
+                      Content="V"
+                      IsChecked="{x:Bind SearchFilter.TargetIsTypeV, Mode=TwoWay}" />
                     <CheckBox
                       AccessKey="F"
                       Content="F"
