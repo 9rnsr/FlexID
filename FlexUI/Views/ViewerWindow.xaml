@@ -13,7 +13,7 @@
   xmlns:vb="using:FlexID.Views.Behaviors"
   xmlns:vm="using:FlexID.ViewModels"
   xmlns:winex="using:WinUIEx"
-  Title="FlexID_Viewer"
+  Title="FlexID (Viewer)"
   Width="1200"
   Height="800"
   MinWidth="1200"
