@@ -111,7 +111,8 @@
                   <CheckBox
                     AccessKey="H"
                     Content="Inhalation"
-                    IsChecked="{x:Bind SearchFilter.TargetIsInhalation, Mode=TwoWay}" />
+                    IsChecked="{x:Bind SearchFilter.TargetIsInhalation, Mode=TwoWay}"
+                    IsEnabled="{x:Bind SearchFilter.IsInhalationEnabled, Mode=OneWay}" />
 
                   <StackPanel
                     Margin="12,0,0,0"
@@ -121,19 +122,23 @@
                     <CheckBox
                       AccessKey="V"
                       Content="V"
-                      IsChecked="{x:Bind SearchFilter.TargetIsTypeV, Mode=TwoWay}" />
+                      IsChecked="{x:Bind SearchFilter.TargetIsTypeV, Mode=TwoWay}"
+                      IsEnabled="{x:Bind SearchFilter.IsInhalationTypesEnabled, Mode=OneWay}" />
                     <CheckBox
                       AccessKey="F"
                       Content="F"
-                      IsChecked="{x:Bind SearchFilter.TargetIsTypeF, Mode=TwoWay}" />
+                      IsChecked="{x:Bind SearchFilter.TargetIsTypeF, Mode=TwoWay}"
+                      IsEnabled="{x:Bind SearchFilter.IsInhalationTypesEnabled, Mode=OneWay}" />
                     <CheckBox
                       AccessKey="M"
                       Content="M"
-                      IsChecked="{x:Bind SearchFilter.TargetIsTypeM, Mode=TwoWay}" />
+                      IsChecked="{x:Bind SearchFilter.TargetIsTypeM, Mode=TwoWay}"
+                      IsEnabled="{x:Bind SearchFilter.IsInhalationTypesEnabled, Mode=OneWay}" />
                     <CheckBox
                       AccessKey="S"
                       Content="S"
-                      IsChecked="{x:Bind SearchFilter.TargetIsTypeS, Mode=TwoWay}" />
+                      IsChecked="{x:Bind SearchFilter.TargetIsTypeS, Mode=TwoWay}"
+                      IsEnabled="{x:Bind SearchFilter.IsInhalationTypesEnabled, Mode=OneWay}" />
                     <StackPanel.Resources>
                       <Style BasedOn="{StaticResource DefaultCheckBoxStyle}" TargetType="CheckBox">
                         <Setter Property="MinWidth" Value="0" />

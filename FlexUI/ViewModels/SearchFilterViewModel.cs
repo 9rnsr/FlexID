@@ -20,6 +20,8 @@ public partial class SearchFilterViewModel : ViewModelBase, ISynchronizedViewFil
         .Debounce(TimeSpan.FromMilliseconds(300))
         .ObserveOnCurrentSynchronizationContext()
         .Subscribe(TargetTitlePatternChanged).AddTo(disposables);
+
+        IntakeFormsChanged();
     }
 
     private Regex? _elementsPattern;
@@ -53,6 +55,12 @@ public partial class SearchFilterViewModel : ViewModelBase, ISynchronizedViewFil
 
     [ObservableProperty]
     public partial bool TargetIsTypeS { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsInhalationEnabled { get; private set; }
+
+    [ObservableProperty]
+    public partial bool IsInhalationTypesEnabled { get; private set; }
 
     [ObservableProperty]
     public partial bool IsTargetIntakesFiltered { get; private set; }
@@ -107,6 +115,11 @@ public partial class SearchFilterViewModel : ViewModelBase, ISynchronizedViewFil
             _intakeFormsPattern = new Regex($@"\b({string.Join("|", intakeForms.AsSpan()[0..i])})\b");
         else
             _intakeFormsPattern = null;
+
+        IsInhalationEnabled = TargetIsInhalation ||
+            !(TargetIsTypeV || TargetIsTypeF || TargetIsTypeM || TargetIsTypeS);
+
+        IsInhalationTypesEnabled = !TargetIsInhalation;
 
         IsTargetIntakesFiltered = _intakeFormsPattern is not null;
 
